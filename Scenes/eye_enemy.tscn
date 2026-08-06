@@ -1,0 +1,106 @@
+[gd_scene load_steps=15 format=3 uid="uid://gas0g6vqj24u"]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_vxwbp"]
+[ext_resource type="Texture2D" uid="uid://ke637t75obuv" path="res://models/textures/enemies/monster_sprites.png" id="2_o2i8p"]
+[ext_resource type="AudioStream" uid="uid://23jawiuykocg" path="res://models/sounds/monster_die.wav" id="3_o34lf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_l0bui"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6qxc"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gpct"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p158t"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2fg1"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fchl5"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(1024, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbr61"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1l5d"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgo5y"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxces"]
+atlas = ExtResource("2_o2i8p")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cufbj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6qxc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gpct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p158t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2fg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fchl5")
+}],
+"loop": false,
+"name": &"enemy_die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbr61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1l5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgo5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxces")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[node name="ENEMY" type="CharacterBody3D"]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_vxwbp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_l0bui")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03425, 0)
+modulate = Color(1, 0.32549, 0, 1)
+pixel_size = 0.009
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_cufbj")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.138536
+
+[node name="ENEMY DIE" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_o34lf")

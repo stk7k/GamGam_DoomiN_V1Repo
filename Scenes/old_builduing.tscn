@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://ch6dx6fkn405c"]
+
+[ext_resource type="PackedScene" uid="uid://bjjiwf6mx1slt" path="res://models/textures/builduing.glb" id="1_30u3h"]
+[ext_resource type="PackedScene" uid="uid://bsqtu6yf0wiiq" path="res://models/textures/warehouse.glb" id="2_aafrj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f61nh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d85js"]
+size = Vector3(1.40872, 1, 1.07149)
+
+[node name="old_builduing" type="Node3D"]
+
+[node name="builduing" parent="." instance=ExtResource("1_30u3h")]
+
+[node name="warehouse" parent="." instance=ExtResource("2_aafrj")]
+transform = Transform3D(0.103921, 0, -0.994586, 0, 1, 0, 0.994586, 0, 0.103921, -5.21975, 0, -0.835901)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="build_coll" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(4, 0, 0, 0, 7.92219, 0, 0, 0, 4, 0, 4.1201, 0)
+shape = SubResource("BoxShape3D_f61nh")
+
+[node name="ware_coll" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(4.33145, 0, 0.4763, 0, 2.90332, 0, -0.305012, 0, 6.76391, -5.07002, 1.8431, -1.34008)
+shape = SubResource("BoxShape3D_d85js")

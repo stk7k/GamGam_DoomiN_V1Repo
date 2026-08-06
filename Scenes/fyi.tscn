@@ -1,0 +1,136 @@
+[gd_scene load_steps=7 format=3 uid="uid://b1338cg5hf7w6"]
+
+[ext_resource type="Script" path="res://scripts/fyi.gd" id="1_6d5aw"]
+[ext_resource type="FontFile" uid="uid://bgqr17uf154xt" path="res://models/textures/fonts/Pixeland.ttf" id="2_eem4p"]
+[ext_resource type="FontFile" uid="uid://b68dwhrx3om6u" path="res://models/textures/fonts/Platinum Sign.ttf" id="3_y4brd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4r2ob"]
+bg_color = Color(0.113725, 0.0980392, 0.4, 1)
+border_color = Color(0.0745098, 0.0745098, 0.0745098, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trib6"]
+bg_color = Color(0.333333, 0.72549, 0.345098, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0194979, 0.0820457, 0.020691, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 4.0
+expand_margin_right = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bi8qq"]
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25098, 0.25098, 0.25098, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+expand_margin_left = 4.0
+expand_margin_right = 4.0
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6d5aw")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4r2ob")
+
+[node name="para" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 58.0
+offset_right = 492.0
+offset_bottom = 296.0
+scale = Vector2(1.38363, 1.38363)
+theme_override_font_sizes/font_size = 12
+text = "escape key: quit game
+tab key: restart game
+Game Contains Rage Inducing Moments, try not to ragequit during gameplay.
+Any damage to personal goods in moment of anger will solely be your responsibility.
+ALSO THE GAME POSSESS EXPONENTIAL DIFFICULTY CURVE, HAVE FUN
+ALSO DO FILL THE GOOGLE FORM, IT WOULD HELP ME ALOT.
+
+The game is in pre alpha version, so expect #SOME bugs and glitches.
+use Alt+F4 or Shift+Tab to switch to a fresh window if the game freezes.
+
+**ATLEAST 1Kill is required to unlock double jump and rocket dash abilities. For Now The Player Can SLide Infinitely, Please Dont Abuse That 
+Mechanic Im lazy  enough to not fix that in the  current release. 
+[Crouch Can Be Initiated by \" T \" or \" CTRL \"  Keys]
+Other Controls Are Set As Per Industry Standard.
+
+Enemies that do not spawn on the ground possess some glitchy hitboxes, they can be a bit hassle to be dealt with.  Sometimes the 
+raycast does not collide with them while moving backwards.
+
+Terms and condition must be agreed upon before using this software."
+
+[node name="CheckButton" type="CheckButton" parent="Panel"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 589.0
+offset_right = 842.0
+offset_bottom = 666.0
+scale = Vector2(0.692928, 0.692928)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.419608, 0.419608, 0.419608, 1)
+theme_override_fonts/font = ExtResource("2_eem4p")
+theme_override_font_sizes/font_size = 50
+text = "i own a pc capable enough to handle this software"
+
+[node name="agree_button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 753.0
+offset_top = 599.0
+offset_right = 907.0
+offset_bottom = 630.0
+scale = Vector2(0.97435, 0.97435)
+theme_override_styles/normal = SubResource("StyleBoxFlat_trib6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bi8qq")
+text = "AGREE and START"
+
+[node name="quit_button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 940.0
+offset_top = 599.0
+offset_right = 1125.0
+offset_bottom = 630.0
+scale = Vector2(0.97435, 0.97435)
+theme_override_styles/normal = SubResource("StyleBoxFlat_trib6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bi8qq")
+text = "DONT' AGREE and QUIT"
+
+[node name="deading" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -227.0
+offset_top = 4.0
+offset_right = 127.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_y4brd")
+theme_override_font_sizes/font_size = 36
+text = "NOTICE"
+
+[connection signal="pressed" from="Panel/CheckButton" to="." method="_on_check_button_pressed"]
+[connection signal="toggled" from="Panel/CheckButton" to="." method="_on_check_button_toggled"]
+[connection signal="pressed" from="Panel/agree_button" to="." method="_on_agree_button_pressed"]
+[connection signal="pressed" from="Panel/quit_button" to="." method="_on_quit_button_pressed"]

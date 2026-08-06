@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3 uid="uid://3cpgnlfpokbg"]
+
+[ext_resource type="Script" path="res://scripts/flying_eye_enemy.gd" id="1_6jk25"]
+[ext_resource type="Texture2D" uid="uid://ci4cn8j55nyve" path="res://models/textures/enemies/eye97.png" id="2_7uhnn"]
+[ext_resource type="Texture2D" uid="uid://1cbfi5gwpaxe" path="res://models/textures/enemies/newEYE.png" id="3_kqybt"]
+[ext_resource type="AudioStream" uid="uid://dxnqk26d8oq6w" path="res://models/sounds/monster-growl_trimmed.mp3" id="4_ibdjr"]
+[ext_resource type="AudioStream" uid="uid://c45pfl2qhv775" path="res://models/sounds/blah.mp3" id="5_pfmfd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acfmg"]
+atlas = ExtResource("2_7uhnn")
+region = Rect2(0, 0, 165, 167)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3fs6"]
+atlas = ExtResource("2_7uhnn")
+region = Rect2(165, 0, 165, 167)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2g6wc"]
+atlas = ExtResource("2_7uhnn")
+region = Rect2(330, 0, 165, 167)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osx5g"]
+atlas = ExtResource("3_kqybt")
+region = Rect2(0, 0, 222, 375)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtkuy"]
+atlas = ExtResource("3_kqybt")
+region = Rect2(222, 0, 222, 375)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2phr"]
+atlas = ExtResource("3_kqybt")
+region = Rect2(444, 0, 222, 375)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhlbi"]
+atlas = ExtResource("2_7uhnn")
+region = Rect2(165, 0, 165, 167)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0u3f7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acfmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3fs6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2g6wc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osx5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtkuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2phr")
+}],
+"loop": true,
+"name": &"eye_fly",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhlbi")
+}],
+"loop": true,
+"name": &"eye_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lh1uh"]
+
+[node name="FLYING_EYE_ENEMY" type="CharacterBody3D"]
+script = ExtResource("1_6jk25")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_0u3f7")
+animation = &"eye_fly"
+autoplay = "eye_fly"
+frame = 5
+frame_progress = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+shape = SubResource("SphereShape3D_lh1uh")
+
+[node name="fly_die" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_ibdjr")
+
+[node name="shoot_timer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="gunshot" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_pfmfd")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -10)

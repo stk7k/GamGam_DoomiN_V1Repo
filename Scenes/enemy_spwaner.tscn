@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3 uid="uid://cfmkb0a3s25io"]
+
+[ext_resource type="Script" path="res://scripts/enemy_spwaner.gd" id="1_rvw5f"]
+[ext_resource type="PackedScene" uid="uid://3cpgnlfpokbg" path="res://Scenes/flying_eye_enemy.tscn" id="2_1q2gm"]
+[ext_resource type="PackedScene" uid="uid://ckuy8ecn8makc" path="res://Scenes/enemy.tscn" id="3_14tay"]
+[ext_resource type="FontFile" uid="uid://bgqr17uf154xt" path="res://models/textures/fonts/Pixeland.ttf" id="4_e11go"]
+[ext_resource type="Texture2D" uid="uid://ig2lcj3fe855" path="res://models/textures/texture_09.png" id="5_pnq8o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_346dn"]
+albedo_color = Color(1, 0.25098, 0, 1)
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 0.25098, 0, 1)
+emission_energy_multiplier = 50.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_4pwn5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4nug"]
+albedo_texture = ExtResource("5_pnq8o")
+roughness = 0.0
+emission = Color(0.41516, 0.317857, 0.999977, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pgxe8"]
+
+[node name="enemy_spwaner" type="Node3D"]
+script = ExtResource("1_rvw5f")
+enemy_scenes = Array[PackedScene]([ExtResource("2_1q2gm"), ExtResource("3_14tay")])
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 8.0
+autostart = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_346dn")
+mesh = SubResource("SphereMesh_4pwn5")
+
+[node name="spwaner_lable_time_left" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.74549, 0)
+text = "new wave spawning in 8 sec"
+font = ExtResource("4_e11go")
+font_size = 200
+uppercase = true
+
+[node name="ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, -4.37114e-10, -3, 0, 0.01, -1.31134e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_j4nug")
+transparency = 0.4
+mesh = SubResource("CylinderMesh_pgxe8")
+
+[node name="ring2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-8.74228e-08, -0.01, 0, -8.74228e-08, 1.91069e-17, -3, 2, -4.37114e-10, -1.31134e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_j4nug")
+transparency = 0.4
+mesh = SubResource("CylinderMesh_pgxe8")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

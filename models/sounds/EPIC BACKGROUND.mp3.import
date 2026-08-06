@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ixi0fwgx3vk7"
+path="res://.godot/imported/EPIC BACKGROUND.mp3-b11b02492d991c0a870b568820ca06a8.mp3str"
+
+[deps]
+
+source_file="res://models/sounds/EPIC BACKGROUND.mp3"
+dest_files=["res://.godot/imported/EPIC BACKGROUND.mp3-b11b02492d991c0a870b568820ca06a8.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,491 @@
+[gd_scene load_steps=31 format=3 uid="uid://dieiiqh1kylrv"]
+
+[ext_resource type="Script" path="res://scripts/character.gd" id="1_rtr1v"]
+[ext_resource type="PackedScene" uid="uid://l8u3iqgj6tr7" path="res://Scenes/tracer.tscn" id="2_2ldw0"]
+[ext_resource type="Texture2D" uid="uid://deptb25seaiki" path="res://models/textures/enemies/speedlines.png" id="3_s5g7k"]
+[ext_resource type="Texture2D" uid="uid://bunb52o342ecg" path="res://models/textures/enemies/gun_sprites.png" id="4_umsuq"]
+[ext_resource type="Texture2D" uid="uid://dkanf5ram38nv" path="res://models/textures/enemies/crosshair.png" id="5_he7ts"]
+[ext_resource type="FontFile" uid="uid://c3cwloa2gmwv4" path="res://models/textures/fonts/Platinum Sign Over.ttf" id="6_vwlfj"]
+[ext_resource type="FontFile" uid="uid://jwiptqed7ubr" path="res://models/textures/fonts/Pixelary.otf" id="7_txmn2"]
+[ext_resource type="FontFile" uid="uid://b68dwhrx3om6u" path="res://models/textures/fonts/Platinum Sign.ttf" id="8_4i16g"]
+[ext_resource type="AudioStream" uid="uid://c45pfl2qhv775" path="res://models/sounds/blah.mp3" id="8_okroi"]
+[ext_resource type="FontFile" uid="uid://c7xiila3ujvsd" path="res://models/textures/fonts/Wahyu and Sani Co. - Genera SemiBold.ttf" id="9_i1nup"]
+[ext_resource type="FontFile" uid="uid://b7ttj4x7ughx4" path="res://models/textures/fonts/Ka-Boing!.ttf" id="10_6a61k"]
+[ext_resource type="AudioStream" uid="uid://dw35hh54oyv0a" path="res://models/sounds/bgm1.mp3" id="12_8vwou"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_muv05"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4vwga"]
+radius = 0.453755
+height = 1.04725
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1g7u2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_303tl"]
+atlas = ExtResource("4_umsuq")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l528m"]
+atlas = ExtResource("4_umsuq")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_assf4"]
+atlas = ExtResource("4_umsuq")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6sfb"]
+atlas = ExtResource("4_umsuq")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d48fy"]
+atlas = ExtResource("4_umsuq")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c765c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_303tl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"reload1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l528m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_assf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6sfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d48fy")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 30.0
+}]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5sho1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlad4"]
+bg_color = Color(0, 0, 0, 0.819608)
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i6sw"]
+bg_color = Color(0.941176, 0.941176, 0.941176, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.643137, 0.643137, 0.643137, 0.560784)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Gradient" id="Gradient_0mqga"]
+offsets = PackedFloat32Array(0, 0.0775862, 0.965517, 0.982759, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.0707804, 0.0707804, 0.0707804, 1, 0.511192, 0.511192, 0.511192, 1, 0.896552, 0.896552, 0.896552, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tqlas"]
+gradient = SubResource("Gradient_0mqga")
+width = 150
+height = 34
+fill_from = Vector2(0.760736, 0)
+fill_to = Vector2(2, 1)
+repeat = 2
+
+[sub_resource type="Gradient" id="Gradient_cavnr"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3kjxn"]
+gradient = SubResource("Gradient_cavnr")
+width = 146
+height = 36
+fill_from = Vector2(0.761, 0)
+fill_to = Vector2(2, 1)
+repeat = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_afxxg"]
+bg_color = Color(0, 0, 0, 0.819608)
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 8.0
+expand_margin_right = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nc8or"]
+bg_color = Color(0.160784, 0.160784, 0.160784, 0.313726)
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="CHARACTER" type="CharacterBody3D" groups=["player"]]
+collision_mask = 3
+safe_margin = 0.1
+script = ExtResource("1_rtr1v")
+tracer_scene = ExtResource("2_2ldw0")
+
+[node name="StandingCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_muv05")
+
+[node name="CrouchingCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.26005, 0, 0, 0, 1.09458, 0, -0.364697, 0)
+shape = SubResource("CapsuleShape3D_4vwga")
+
+[node name="CharrBODY" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharrBODY"]
+visible = false
+mesh = SubResource("CapsuleMesh_1g7u2")
+skeleton = NodePath("../..")
+
+[node name="neck" type="Node3D" parent="."]
+
+[node name="head" type="Node3D" parent="neck"]
+
+[node name="RayCast3D" type="RayCast3D" parent="neck/head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.826822, -0.00313777)
+target_position = Vector3(0, 0, -100)
+collision_mask = 3
+
+[node name="Camera3D" type="Camera3D" parent="neck/head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82283, -0.177836)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="speedlines" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -122.0
+offset_right = -220.0
+offset_bottom = -122.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("3_s5g7k")
+flip_h = true
+flip_v = true
+
+[node name="GunBase" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="GUN_ANIM" type="AnimatedSprite2D" parent="CanvasLayer/GunBase"]
+position = Vector2(408.9, -130)
+rotation = -0.0349066
+scale = Vector2(0.984766, 0.7)
+sprite_frames = SubResource("SpriteFrames_c765c")
+animation = &"shoot"
+autoplay = "idle"
+
+[node name="GUN_ANIM2" type="AnimatedSprite2D" parent="CanvasLayer/GunBase"]
+position = Vector2(-398, -132)
+rotation = 0.0349066
+scale = Vector2(0.984766, 0.7)
+sprite_frames = SubResource("SpriteFrames_c765c")
+animation = &"shoot"
+autoplay = "idle"
+flip_h = true
+
+[node name="CROSSHAIR" type="TextureRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.529412)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32, 32)
+texture = ExtResource("5_he7ts")
+
+[node name="ground_count" type="RichTextLabel" parent="CanvasLayer"]
+clip_contents = false
+custom_minimum_size = Vector2(7, 4)
+layout_direction = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -54.0
+offset_right = 60.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.2, 1)
+theme_override_colors/default_color = Color(0.584314, 0.87451, 1, 0.678431)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("6_vwlfj")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_5sho1")
+bbcode_enabled = true
+text = "KILLS"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="ground_timer" type="RichTextLabel" parent="CanvasLayer"]
+clip_contents = false
+custom_minimum_size = Vector2(5, 2)
+offset_left = 21.0
+offset_top = 16.0
+offset_right = 117.0
+offset_bottom = 57.0
+scale = Vector2(1.2, 1)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("7_txmn2")
+theme_override_font_sizes/normal_font_size = 56
+bbcode_enabled = true
+text = "AMMO"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="fps_count" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -58.0
+offset_top = 7.0
+offset_right = -13.0
+offset_bottom = 52.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.545098)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_txmn2")
+theme_override_font_sizes/font_size = 34
+text = "FPS_"
+
+[node name="death_screen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/death_screen"]
+modulate = Color(0.18252, 0.586698, 0.467651, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="dead-screen" type="Label" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -318.5
+offset_top = -179.0
+offset_right = 316.5
+offset_bottom = -93.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.101961, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_4i16g")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_vlad4")
+text = "DEATH SCREEN
+"
+horizontal_alignment = 3
+vertical_alignment = 1
+
+[node name="button_restart" type="Button" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 599.0
+offset_top = -21.0
+offset_right = 753.0
+offset_bottom = 17.0
+grow_vertical = 2
+scale = Vector2(1.08, 1.08)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.929412, 0.992157, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.917647, 0.431373, 0.576471, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_vwlfj")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0i6sw")
+text = " RESTART "
+icon = SubResource("GradientTexture2D_tqlas")
+icon_alignment = 1
+
+[node name="button_exit" type="Button" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -21.0
+offset_right = -25.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 8
+theme_override_colors/font_color = Color(1, 0.929412, 0.992157, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.917647, 0.431373, 0.576471, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_vwlfj")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0i6sw")
+text = "EXIT"
+icon = SubResource("GradientTexture2D_3kjxn")
+icon_alignment = 1
+
+[node name="score" type="Label" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -93.5
+offset_right = 54.0
+offset_bottom = -48.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_vwlfj")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_afxxg")
+text = "SCORE"
+
+[node name="g-form" type="LinkButton" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 307.0
+offset_right = 239.0
+offset_bottom = 347.0
+theme_override_fonts/font = ExtResource("9_i1nup")
+theme_override_font_sizes/font_size = 15
+text = "REPORT BUGS"
+underline = 1
+uri = "https://docs.google.com/forms/d/e/1FAIpQLSc8sMjH-znZn-pE8BOIKoJlsxmDZAVvmhQN2kLRsWZcY8aDvA/viewform?usp=publish-editor"
+
+[node name="tips" type="Label" parent="CanvasLayer/death_screen"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -525.5
+offset_top = -94.0
+offset_right = 525.5
+offset_bottom = -53.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(50, 0)
+theme_override_colors/font_color = Color(0.572549, 0.572549, 0.572549, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("9_i1nup")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_nc8or")
+text = "PRO TIP - SMASHING YOUR RELOAD BUTTON WHILE RELOADING DOES ABSOLUTELY NOTHING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="boom" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.0
+offset_top = 49.0
+offset_right = 24.0
+offset_bottom = 115.0
+grow_horizontal = 2
+rotation = -0.139626
+scale = Vector2(1.1, 1.1)
+theme_override_colors/font_color = Color(0.988235, 0.321569, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.972549, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/line_spacing = 5
+theme_override_fonts/font = ExtResource("10_6a61k")
+theme_override_font_sizes/font_size = 65
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GUN SHOT" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("8_okroi")
+pitch_scale = 0.7
+
+[node name="ground_shoot_timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="total_time" type="Timer" parent="."]
+wait_time = 999.0
+autostart = true
+
+[node name="slide_timer" type="Timer" parent="."]
+wait_time = 7.0
+one_shot = true
+
+[node name="bg_music" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("12_8vwou")
+volume_db = -40.0
+
+[connection signal="pressed" from="CanvasLayer/death_screen/Panel/button_restart" to="." method="_on_button_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/death_screen/Panel/button_exit" to="." method="_on_button_exit_pressed"]

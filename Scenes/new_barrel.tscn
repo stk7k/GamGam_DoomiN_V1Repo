@@ -1,0 +1,120 @@
+[gd_scene load_steps=19 format=3 uid="uid://dvfeaaiclukde"]
+
+[ext_resource type="Texture2D" uid="uid://cev5x70lhn8lq" path="res://models/textures/enemies/explosion.png" id="1_8o00i"]
+[ext_resource type="Script" path="res://scripts/new_barrel.gd" id="1_bul7b"]
+[ext_resource type="Texture2D" uid="uid://p6751000cruj" path="res://models/textures/enemies/BAD-barrel.png" id="2_okeqs"]
+[ext_resource type="Texture2D" uid="uid://dkanf5ram38nv" path="res://models/textures/enemies/crosshair.png" id="3_jpg6d"]
+[ext_resource type="AudioStream" uid="uid://dsjr2s31v4mye" path="res://models/sounds/eksplosion.mp3" id="5_lxt3s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6addf"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(0, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k13jp"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(625, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1ow3"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(1250, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8js02"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(1875, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eb3rg"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(0, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yuvuu"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(625, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yf2gk"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(1250, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adame"]
+atlas = ExtResource("1_8o00i")
+region = Rect2(1875, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km035"]
+atlas = ExtResource("3_jpg6d")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rj4rd"]
+atlas = ExtResource("2_okeqs")
+region = Rect2(0, 0, 666, 375)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t14ju"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6addf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k13jp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x1ow3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8js02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eb3rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yuvuu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yf2gk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adame")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km035")
+}],
+"loop": false,
+"name": &"barrel_blast",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rj4rd")
+}],
+"loop": true,
+"name": &"barrel_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s743t"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cg0wo"]
+
+[node name="barrel" type="StaticBody3D"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+script = ExtResource("1_bul7b")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+modulate = Color(0.509804, 0.509804, 0.509804, 1)
+billboard = 2
+alpha_cut = 2
+sprite_frames = SubResource("SpriteFrames_t14ju")
+animation = &"barrel_idle"
+autoplay = "barrel_idle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 1.45131, 0, 0, 0, 2, 0, 0.264959, 0)
+shape = SubResource("CylinderShape3D_s743t")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="blast_radius" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+shape = SubResource("SphereShape3D_cg0wo")
+
+[node name="explode" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_lxt3s")
+volume_db = -8.0

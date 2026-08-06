@@ -1,0 +1,104 @@
+[gd_scene load_steps=16 format=3 uid="uid://df1thloxs4mch"]
+
+[ext_resource type="Texture2D" uid="uid://cev5x70lhn8lq" path="res://models/textures/enemies/explosion.png" id="1_jlx17"]
+[ext_resource type="Script" path="res://scripts/barrel.gd" id="1_jqpl2"]
+[ext_resource type="Texture2D" uid="uid://p6751000cruj" path="res://models/textures/enemies/BAD-barrel.png" id="2_ho8tc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxmkr"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(0, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q31eh"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(625, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_buld2"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(1250, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a5g6"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(1875, 0, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cbcp"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(0, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkvvv"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(625, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8suug"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(1250, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_156pe"]
+atlas = ExtResource("1_jlx17")
+region = Rect2(1875, 720, 625, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n06h"]
+atlas = ExtResource("2_ho8tc")
+region = Rect2(0, 0, 666, 375)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_86lwh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxmkr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q31eh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_buld2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7a5g6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3cbcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkvvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8suug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_156pe")
+}],
+"loop": false,
+"name": &"barrel_blast",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n06h")
+}],
+"loop": true,
+"name": &"barrel_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fepvu"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yugvt"]
+
+[node name="Barrel" type="RigidBody3D"]
+script = ExtResource("1_jqpl2")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_86lwh")
+animation = &"barrel_idle"
+autoplay = "barrel_idle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 1.4, 0, 0, 0, 2, 0, 0.189291, 0)
+shape = SubResource("CylinderShape3D_fepvu")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+shape = SubResource("SphereShape3D_yugvt")

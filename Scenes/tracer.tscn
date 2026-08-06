@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://l8u3iqgj6tr7"]
+
+[ext_resource type="Script" path="res://scripts/tracer.gd" id="1_ak1ol"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4j03"]
+blend_mode = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.903413, 0.426033, 5.77569e-07, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_qnwbf"]
+
+[node name="tracer" type="MeshInstance3D"]
+transform = Transform3D(0.0750622, 0, 0, 0, 0.253962, 0, 0, 0, 0.0504675, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_y4j03")
+mesh = SubResource("PrismMesh_qnwbf")
+script = ExtResource("1_ak1ol")
