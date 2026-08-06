@@ -69,6 +69,7 @@ animations = [{
 }]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lh1uh"]
+radius = 1.0
 
 [node name="FLYING_EYE_ENEMY" type="CharacterBody3D"]
 script = ExtResource("1_6jk25")

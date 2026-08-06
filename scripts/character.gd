@@ -29,7 +29,7 @@ extends CharacterBody3D
 
 @export var tracer_scene: PackedScene
 #############  HUD SWAY
-@export var sway_amount = 55.0       # how far the gun shifts, in pixels
+@export var sway_amount = 150.0       # how far the gun shifts, in pixels
 @export var sway_smoothing = 6.0     # how quickly it follows/returns
 @export var sway_max_offset = 45.0   # clamp so it doesn't fly off-screen on fast flicks
 var gun_base_origin: Vector2
