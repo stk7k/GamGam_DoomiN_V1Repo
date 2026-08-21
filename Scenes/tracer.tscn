@@ -8,10 +8,10 @@ no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.903413, 0.426033, 5.77569e-07, 1)
 
-[sub_resource type="PrismMesh" id="PrismMesh_qnwbf"]
+[sub_resource type="SphereMesh" id="SphereMesh_f8uvw"]
 
 [node name="tracer" type="MeshInstance3D"]
-transform = Transform3D(0.0750622, 0, 0, 0, 0.253962, 0, 0, 0, 0.0504675, 0, 0, 0)
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_y4j03")
-mesh = SubResource("PrismMesh_qnwbf")
+mesh = SubResource("SphereMesh_f8uvw")
 script = ExtResource("1_ak1ol")

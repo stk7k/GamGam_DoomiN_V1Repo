@@ -33,7 +33,8 @@ glow_mix = 0.3
 glow_bloom = 0.1
 fog_enabled = true
 fog_light_color = Color(0.760784, 0.411765, 0.223529, 0.741176)
-fog_light_energy = 0.3
+fog_light_energy = 0.2
+fog_density = 0.007
 fog_sky_affect = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbuqu"]

@@ -1,0 +1,264 @@
+[gd_scene load_steps=18 format=3 uid="uid://dttxyqgx3bmjp"]
+
+[ext_resource type="FontFile" uid="uid://c3cwloa2gmwv4" path="res://models/textures/fonts/Platinum Sign Over.ttf" id="1_3csw2"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_yn852"]
+[ext_resource type="FontFile" uid="uid://bww1cj71y6gug" path="res://models/textures/fonts/Platinum Sign Under.ttf" id="3_dct7s"]
+[ext_resource type="AudioStream" uid="uid://b00nymdfj20k" path="res://models/sounds/synth_drop.mp3" id="3_m02sm"]
+[ext_resource type="FontFile" uid="uid://jwiptqed7ubr" path="res://models/textures/fonts/Pixelary.otf" id="4_3835h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x8nf5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 6
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 6
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dciy"]
+bg_color = Color(0, 0.317647, 0.282353, 0.427451)
+border_width_left = 5
+border_width_top = 6
+border_width_right = 5
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 12
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 12
+expand_margin_top = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbg4e"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j53yt"]
+bg_color = Color(0, 0.317647, 0.282353, 0.427451)
+border_width_left = 5
+border_width_top = 8
+border_width_right = 5
+border_width_bottom = 20
+border_color = Color(0.168627, 0.168627, 0.168627, 1)
+border_blend = true
+shadow_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvcok"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 6
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 20
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1tk77"]
+bg_color = Color(0, 0.317647, 0.282353, 0.427451)
+border_width_left = 5
+border_width_top = 6
+border_width_right = 5
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 6
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 6
+expand_margin_top = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7qqp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpm6m"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mu6ab"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 6
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 6
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uv8u"]
+bg_color = Color(0, 0.317647, 0.282353, 0.427451)
+border_width_left = 5
+border_width_top = 6
+border_width_right = 5
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 12
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 12
+expand_margin_top = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsy73"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+shadow_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1iw4j"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yn852")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.141176, 0.121569, 0.427451)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="Node" parent="."]
+
+[node name="PLAY" type="Button" parent="Buttons"]
+offset_left = 64.0
+offset_top = 414.0
+offset_right = 264.0
+offset_bottom = 455.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_x8nf5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6dciy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kbg4e")
+theme_override_styles/focus = SubResource("StyleBoxFlat_j53yt")
+text = "PLAY
+"
+
+[node name="SETTINGS" type="Button" parent="Buttons"]
+offset_left = 142.0
+offset_top = 469.0
+offset_right = 342.0
+offset_bottom = 510.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_bvcok")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1tk77")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v7qqp")
+theme_override_styles/focus = SubResource("StyleBoxFlat_rpm6m")
+text = "SETTINGS
+"
+
+[node name="EXIT" type="Button" parent="Buttons"]
+offset_left = 65.0
+offset_top = 525.0
+offset_right = 265.0
+offset_bottom = 566.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_mu6ab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6uv8u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vsy73")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1iw4j")
+text = "EXIT
+"
+
+[node name="Title" type="Node" parent="."]
+
+[node name="Bg_title" type="Label" parent="Title"]
+offset_left = -127.0
+offset_top = 99.0
+offset_right = 1290.0
+offset_bottom = 204.0
+theme_override_colors/font_color = Color(0.145098, 0.145098, 0.145098, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.72549, 0.72549, 0.72549, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("3_dct7s")
+theme_override_font_sizes/font_size = 64
+text = "GamGam-DoomiN"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="fg_title" type="Label" parent="Title"]
+offset_left = -121.0
+offset_top = 105.0
+offset_right = 1296.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(0.72549, 0.8, 0.843137, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 64
+text = "GamGam-DoomiN"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label" type="Label" parent="Title"]
+offset_left = 840.0
+offset_top = 210.0
+offset_right = 978.0
+offset_bottom = 274.0
+rotation = -0.349066
+theme_override_colors/font_color = Color(0.615686, 0.615686, 0.615686, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/font = ExtResource("4_3835h")
+theme_override_font_sizes/font_size = 72
+text = " 2.0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="synth" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_m02sm")
+volume_db = -5.0
+
+[connection signal="mouse_entered" from="Buttons/PLAY" to="." method="_on_play_mouse_entered"]
+[connection signal="pressed" from="Buttons/PLAY" to="." method="_on_play_pressed"]
+[connection signal="mouse_entered" from="Buttons/SETTINGS" to="." method="_on_settings_mouse_entered"]
+[connection signal="pressed" from="Buttons/SETTINGS" to="." method="_on_settings_pressed"]
+[connection signal="mouse_entered" from="Buttons/EXIT" to="." method="_on_exit_mouse_entered"]
+[connection signal="pressed" from="Buttons/EXIT" to="." method="_on_exit_pressed"]

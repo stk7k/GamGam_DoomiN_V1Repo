@@ -37,7 +37,7 @@ func explode():
 		if dist <= enemy_blast_radius and enemy.has_method("kill"):
 			enemy.kill()
 			player.ground_shoot += 1
-			player.show_kill_popup("GET BLASTED")
+			player.show_kill_popup("GOT BLASTED!")
 	
 	animated_sprite_3d.scale = Vector3(2.0, 2.0, 2.0)
 	collision_shape_3d.disabled = true

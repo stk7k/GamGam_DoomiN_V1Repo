@@ -21,6 +21,7 @@ extends CharacterBody3D
 @onready var label_tips = $CanvasLayer/death_screen/tips
 @onready var boom = $CanvasLayer/boom
 
+
 @onready var slide_timer = $slide_timer
 @onready var bg_music = $bg_music
 @onready var character = $"."
@@ -29,9 +30,9 @@ extends CharacterBody3D
 
 @export var tracer_scene: PackedScene
 #############  HUD SWAY
-@export var sway_amount = 150.0       # how far the gun shifts, in pixels
-@export var sway_smoothing = 6.0     # how quickly it follows/returns
-@export var sway_max_offset = 45.0   # clamp so it doesn't fly off-screen on fast flicks
+@export var sway_amount = 120.0       # how far the gun shifts, in pixels
+@export var sway_smoothing = 8.0     # how quickly it follows/returns
+@export var sway_max_offset = 85.0   # clamp so it doesn't fly off-screen on fast flicks
 var gun_base_origin: Vector2
 # for labels ---------------
 @export var label_sway_amount = 15.0       # how far the gun shifts, in pixels
@@ -89,7 +90,7 @@ func _unhandled_input(event):
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80), deg_to_rad(75))
 		
 		####################
-		sway_target = Vector2(-event.relative.x, -event.relative.y) * sway_amount * 0.007
+		sway_target = Vector2(-event.relative.x, -event.relative.y) * sway_amount * 0.01
 		sway_target = sway_target.clamp(Vector2(-sway_max_offset, -sway_max_offset), Vector2(sway_max_offset, sway_max_offset))
 		#gun_anim.get_parent().position = gun_base_origin + sway_target
 		
@@ -314,14 +315,20 @@ func show_kill_popup(forced_text: String = ""):
 	if forced_text != "":
 		boom.text = forced_text
 	else:
-		var tt = randi_range(1,8)  # MATCH+1 ALWAYS
+		var tt = randi_range(1,15)  # MATCH+1 ALWAYS
 		match tt:
 			1: boom.text = "KILLED"
 			2: boom.text = "BOOM"
 			3: boom.text = "KAPAO"
 			4: boom.text = "GOTCHA"
 			5: boom.text = "GOTTEM!"
-			6: boom.text = "GET_WRECKED!"
+			6: boom.text = "GET WRECKED!"
+			7: boom.text = "EAT SHIT!"
+			8: boom.text = "GAWD DAMN"
+			9: boom.text = "YAMETE KUDASAI!"
+			10: boom.text = "SHIII"
+			11: boom.text = "GET A JOB BOZO"
+			12: boom.text = "DAMNN"
 			_: boom.text = "SLAYED"
 	
 	boom.visible = true
@@ -333,7 +340,7 @@ func show_kill_popup(forced_text: String = ""):
 	var pop_tween = create_tween()
 	pop_tween.set_trans(Tween.TRANS_BOUNCE)
 	pop_tween.set_ease(Tween.EASE_OUT)
-	pop_tween.tween_property(boom, "scale", Vector2(1.0, 1.0), 0.8)
+	pop_tween.tween_property(boom, "scale", Vector2(1.0, 1.0), 0.3)
 	
 	await get_tree().create_timer(0.7).timeout
 	
@@ -367,7 +374,7 @@ func killed():
 			5: label_tips.text = "PRO TIP - PRESS SHOOT TO SHOOT THE WEAPON"
 			6: label_tips.text = "PRO TIP - SMASHING YOUR RELOAD BUTTON WHILE RELOADING DOES ABSOLUTELY NOTHING"
 			7: label_tips.text = "WHY DO YOU THINK THAT THE SAME BARREL THAT BLOWS STUFF UP, WILL BE HAPPY TO HUG YOU?"
-			8: label_tips.text = "WELL WELL WELL..."
+			8: label_tips.text = "WELL WELL WELL . . ."
 			9: label_tips.text = "CLEARLY YOU ARE NOT THE EPIC GAMER, I THOUGHT YOU'D BE"
 			_: label_tips.text = "DYING WITH ONLY %d KILLS IS SHAMEFULL, ISNT IT?" %[ground_shoot]
 		
