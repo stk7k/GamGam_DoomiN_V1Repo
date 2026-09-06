@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fchyth6g36i8"
-path.s3tc="res://.godot/imported/warehouse_1.png-b5636a3e02b97bf75008f65746c440cb.s3tc.ctex"
+uid="uid://cvw2l6vqjnexd"
+path.s3tc="res://.godot/imported/builduing_0.png-9c4be06bc8a5600f8db281c4b707e805.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -12,8 +12,8 @@ generator_parameters={}
 
 [deps]
 
-source_file="res://models/textures/warehouse_1.png"
-dest_files=["res://.godot/imported/warehouse_1.png-b5636a3e02b97bf75008f65746c440cb.s3tc.ctex"]
+source_file="res://models/textures/idk_assets/builduing_0.png"
+dest_files=["res://.godot/imported/builduing_0.png-9c4be06bc8a5600f8db281c4b707e805.s3tc.ctex"]
 
 [params]
 

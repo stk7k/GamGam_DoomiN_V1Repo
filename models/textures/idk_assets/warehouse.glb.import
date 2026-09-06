@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bsqtu6yf0wiiq"
-path="res://.godot/imported/warehouse.glb-31323aaed6990aea6ceea24feb7f5fb5.scn"
+path="res://.godot/imported/warehouse.glb-6f02e9b02b6ce7bd9de850937e8cd42d.scn"
 
 [deps]
 
-source_file="res://models/textures/warehouse.glb"
-dest_files=["res://.godot/imported/warehouse.glb-31323aaed6990aea6ceea24feb7f5fb5.scn"]
+source_file="res://models/textures/idk_assets/warehouse.glb"
+dest_files=["res://.godot/imported/warehouse.glb-6f02e9b02b6ce7bd9de850937e8cd42d.scn"]
 
 [params]
 

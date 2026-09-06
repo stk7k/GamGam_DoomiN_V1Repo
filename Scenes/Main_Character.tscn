@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://dieiiqh1kylrv"]
+[gd_scene load_steps=32 format=3 uid="uid://dieiiqh1kylrv"]
 
 [ext_resource type="Script" path="res://scripts/character.gd" id="1_rtr1v"]
 [ext_resource type="PackedScene" uid="uid://l8u3iqgj6tr7" path="res://Scenes/tracer.tscn" id="2_2ldw0"]
@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://c7xiila3ujvsd" path="res://models/textures/fonts/Wahyu and Sani Co. - Genera SemiBold.ttf" id="9_i1nup"]
 [ext_resource type="FontFile" uid="uid://b7ttj4x7ughx4" path="res://models/textures/fonts/Ka-Boing!.ttf" id="10_6a61k"]
 [ext_resource type="AudioStream" uid="uid://dw35hh54oyv0a" path="res://models/sounds/bgm1.mp3" id="12_8vwou"]
+[ext_resource type="AudioStream" uid="uid://dwdngelk7lhc5" path="res://models/sounds/game_over_mp3.mp3" id="13_yqrmc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_muv05"]
 
@@ -486,6 +487,10 @@ one_shot = true
 [node name="bg_music" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("12_8vwou")
 volume_db = -40.0
+
+[node name="game_over" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("13_yqrmc")
+volume_db = -25.0
 
 [connection signal="pressed" from="CanvasLayer/death_screen/Panel/button_restart" to="." method="_on_button_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/death_screen/Panel/button_exit" to="." method="_on_button_exit_pressed"]

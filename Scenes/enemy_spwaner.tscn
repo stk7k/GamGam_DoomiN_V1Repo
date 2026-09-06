@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://3cpgnlfpokbg" path="res://Scenes/flying_eye_enemy.tscn" id="2_1q2gm"]
 [ext_resource type="PackedScene" uid="uid://ckuy8ecn8makc" path="res://Scenes/enemy.tscn" id="3_14tay"]
 [ext_resource type="FontFile" uid="uid://bgqr17uf154xt" path="res://models/textures/fonts/Pixeland.ttf" id="4_e11go"]
-[ext_resource type="Texture2D" uid="uid://ig2lcj3fe855" path="res://models/textures/texture_09.png" id="5_pnq8o"]
+[ext_resource type="Texture2D" uid="uid://ig2lcj3fe855" path="res://models/textures/idk_assets/texture_09.png" id="5_ubtuq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_346dn"]
 albedo_color = Color(1, 0.25098, 0, 1)
@@ -16,7 +16,7 @@ emission_energy_multiplier = 50.0
 [sub_resource type="SphereMesh" id="SphereMesh_4pwn5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4nug"]
-albedo_texture = ExtResource("5_pnq8o")
+albedo_texture = ExtResource("5_ubtuq")
 roughness = 0.0
 emission = Color(0.41516, 0.317857, 0.999977, 1)
 emission_energy_multiplier = 5.0

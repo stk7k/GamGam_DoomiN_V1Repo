@@ -1,13 +1,20 @@
-[gd_scene load_steps=18 format=3 uid="uid://dttxyqgx3bmjp"]
+[gd_scene load_steps=35 format=3 uid="uid://dttxyqgx3bmjp"]
 
 [ext_resource type="FontFile" uid="uid://c3cwloa2gmwv4" path="res://models/textures/fonts/Platinum Sign Over.ttf" id="1_3csw2"]
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_yn852"]
+[ext_resource type="Texture2D" uid="uid://bcnx0bxhnivmi" path="res://models/textures/crt_tv.png" id="2_1yenu"]
+[ext_resource type="Texture2D" uid="uid://r07ajoohur3t" path="res://models/textures/static.jpg" id="2_kypm2"]
 [ext_resource type="FontFile" uid="uid://bww1cj71y6gug" path="res://models/textures/fonts/Platinum Sign Under.ttf" id="3_dct7s"]
 [ext_resource type="AudioStream" uid="uid://b00nymdfj20k" path="res://models/sounds/synth_drop.mp3" id="3_m02sm"]
 [ext_resource type="FontFile" uid="uid://jwiptqed7ubr" path="res://models/textures/fonts/Pixelary.otf" id="4_3835h"]
+[ext_resource type="AudioStream" uid="uid://bb4otr3all1ui" path="res://models/sounds/bg_music.mp3" id="9_2kxk3"]
+[ext_resource type="Script" path="res://scripts/Vol_slider.gd" id="10_0ce4n"]
+[ext_resource type="StyleBox" uid="uid://civ2gy4e6rloa" path="res://shaders/settings_save_bg.tres" id="10_2cdv0"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_wp60a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x8nf5"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0.137255, 0.164706, 0.180392, 0.921569)
 border_width_left = 4
 border_width_top = 6
 border_width_right = 4
@@ -33,10 +40,6 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 12
 expand_margin_top = 2.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbg4e"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_color = Color(0.8, 0.8, 0.8, 0)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j53yt"]
 bg_color = Color(0, 0.317647, 0.282353, 0.427451)
 border_width_left = 5
@@ -48,7 +51,7 @@ border_blend = true
 shadow_color = Color(0, 0, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvcok"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0.301961, 0.294118, 0.509804, 0.858824)
 border_width_left = 4
 border_width_top = 6
 border_width_right = 4
@@ -82,7 +85,7 @@ border_color = Color(0.8, 0.8, 0.8, 0)
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mu6ab"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+bg_color = Color(0.682353, 0.0980392, 0.054902, 0.796078)
 border_width_left = 4
 border_width_top = 6
 border_width_right = 4
@@ -116,6 +119,198 @@ shadow_color = Color(0, 0, 0, 0)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1iw4j"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_el7q5"]
+blend_mode = 2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s6frq"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Animation_gfuu0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("imgs/static:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("music/static_anim\':playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("imgs/static:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-43, -22)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Title/Bg_title:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Title/fg_title:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_as6s6"]
+resource_name = "start_anim"
+length = 45.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("imgs/static:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.5, 0.6, 0.7, 0.9, 1, 1.1, 1.2, 1.3, 1.5, 1.7, 1.9, 2.1, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 6.9, 7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 11, 11.1, 11.2, 11.3, 11.5, 11.6, 11.7, 11.9, 12, 12.1, 12.2, 12.3, 12.5, 12.7, 12.9, 13.1, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 14, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 24.8, 24.9, 25, 25.1, 25.3, 25.4, 25.5, 25.7, 25.8, 25.9, 26, 26.1, 26.3, 26.5, 26.7, 26.9, 27.1, 27.2, 27.3, 27.4, 27.5, 27.6, 27.7, 27.8, 28.4, 28.5, 28.6, 28.7, 28.8, 28.9, 29, 29.1, 32.6, 32.7, 32.8, 32.9, 33.1, 33.2, 33.3, 33.5, 33.6, 33.7, 33.8, 33.9, 34.1, 34.3, 34.5, 38.4, 38.5, 38.6, 38.7, 38.9, 39, 39.1, 39.3, 39.4, 39.5, 39.6, 39.7, 39.9, 40.1, 40.3, 40.5, 40.7, 40.8, 40.9, 41, 41.1, 41.2, 41.3, 41.4, 42, 42.1, 42.2, 42.3, 42.4, 42.5, 42.6, 42.7),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(0.423529, 0.423529, 0.423529, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0.592157), Color(1, 1, 1, 0), Color(1, 1, 1, 0.592157)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("music/static_anim\':playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("imgs/static:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.0999999, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.6, 3.7, 3.8, 3.9, 4, 4.1, 4.2, 4.3, 5, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 6.7, 6.8, 6.9, 7, 7.1, 7.2, 7.3, 7.4, 7.5, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 9, 9.1, 9.2, 9.6, 9.7, 9.8, 9.9, 10, 10.1, 10.2, 10.3, 10.4, 11, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 15.2, 15.3, 15.7, 15.8, 15.9, 16, 16.1, 16.2, 16.3, 16.4, 22.5, 22.6, 22.7, 22.8, 22.9, 23, 23.1, 23.2, 24.8, 24.9, 25, 25.1, 25.2, 25.3, 25.4, 25.5, 25.6, 26, 26.1, 26.2, 26.3, 26.4, 26.5, 26.6, 26.7, 27.1, 27.2, 27.3, 27.4, 27.5, 27.6, 27.7, 27.8, 28.4, 28.5, 28.6, 28.7, 28.8, 28.9, 29, 29.1, 30.9, 31, 31.1, 31.2, 31.3, 31.4, 31.5, 31.6, 31.7, 33.3, 33.4, 33.5, 33.6, 33.7, 33.8, 33.9, 35.3, 35.4, 35.5, 35.6, 35.7, 35.8, 35.9, 38.4, 38.5, 38.6, 38.7, 38.8, 38.9, 39, 39.1, 39.2, 39.6, 39.7, 39.8, 39.9, 40, 40.1, 40.2, 40.3, 40.7, 40.8, 40.9, 41, 41.1, 41.2, 41.3, 41.4, 42, 42.1, 42.2, 42.3, 42.4, 42.5, 42.6, 42.7),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22), Vector2(-43, -22), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-86, -25), Vector2(0, -17), Vector2(-43, -22)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Title/Bg_title:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4, 0.6, 0.9, 1, 1.3, 1.5, 2, 2.1, 2.3, 2.90199, 3.4, 4.3, 4.8, 11, 11.1, 11.3, 11.4, 11.6, 11.9, 12, 12.3, 12.5, 13, 13.1, 13.2, 13.3, 13.4, 13.5, 13.7, 13.9, 14, 14.1, 14.4, 14.6, 14.7, 15.1, 15.2, 15.4, 16.002, 16.4, 24.8, 24.9, 25.1, 25.2, 25.4, 25.7, 25.8, 26.1, 26.3, 26.8, 26.9, 27.1, 27.7, 27.9, 34, 34.1, 34.3, 34.4, 34.6, 34.9, 35, 35.3, 35.5, 36, 36.1, 36.3, 36.902, 37.1, 40.7, 40.8, 41, 41.1, 41.3, 41.6, 41.7, 42, 42.2, 42.7, 42.8, 43, 43.602, 43.8),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, -2, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Title/fg_title:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.5, 0.6, 0.7, 0.8, 1.1, 1.2, 1.4, 1.5, 2, 2.1, 2.2, 2.3, 3.8, 11, 11.1, 11.2, 11.3, 11.5, 11.6, 11.7, 11.8, 12.1, 12.2, 12.4, 12.5, 13, 13.1, 13.2, 13.3, 13.4, 13.6, 13.7, 13.8, 13.9, 14.2, 14.3, 14.4, 14.5, 14.6, 15.1, 15.2, 15.3, 15.4, 16.4, 24.8, 24.9, 25, 25.1, 25.3, 25.4, 25.5, 25.6, 25.9, 26, 26.2, 26.3, 26.8, 26.9, 27, 27.1, 27.9, 34, 34.1, 34.2, 34.3, 34.5, 34.6, 34.7, 34.8, 35.1, 35.2, 35.4, 35.5, 36, 36.1, 36.2, 36.3, 37.1, 40.7, 40.8, 40.9, 41, 41.2, 41.3, 41.4, 41.5, 41.8, 41.9, 42.1, 42.2, 42.7, 42.8, 42.9, 43, 43.8),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b0flt"]
+_data = {
+"RESET": SubResource("Animation_gfuu0"),
+"start_anim": SubResource("Animation_as6s6")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_siere"]
+bg_color = Color(0, 0, 0, 0.709804)
+border_width_left = 14
+border_width_top = 5
+border_width_right = 14
+border_width_bottom = 8
+border_color = Color(0.498039, 0.501961, 0.517647, 1)
+border_blend = true
+corner_radius_top_left = 18
+corner_radius_top_right = 8
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_3t7ld"]
+font_size = 30
+outline_size = 5
+outline_color = Color(0.580392, 0.568627, 0.211765, 1)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84sw3"]
+bg_color = Color(0.372549, 0.392157, 0.407843, 1)
+border_width_left = 14
+border_width_top = 3
+border_width_right = 14
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 12
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_mhrku"]
+color = Color(1, 1, 1, 1)
+thickness = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3dcq7"]
+bg_color = Color(0.92549, 0.411765, 0.427451, 1)
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwudi"]
+bg_color = Color(0.199258, 0.183611, 0.190565, 0.294118)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20dya"]
+bg_color = Color(0.6, 0.6, 0.6, 0.180392)
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -125,76 +320,110 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yn852")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-layout_mode = 1
+[node name="imgs" type="Node" parent="."]
+
+[node name="static" type="TextureRect" parent="imgs"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -43.0
+offset_top = -22.0
+offset_right = 393.0
+offset_bottom = 223.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kypm2")
+
+[node name="ColorRect" type="ColorRect" parent="imgs"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0.141176, 0.121569, 0.427451)
+color = Color(0, 0, 0, 0.623529)
 
-[node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="TV" type="TextureRect" parent="imgs"]
+modulate = Color(0.0980392, 0.0980392, 0.0980392, 1)
+material = SubResource("CanvasItemMaterial_wp60a")
+offset_left = -212.0
+offset_top = -100.0
+offset_right = 1365.0
+offset_bottom = 950.0
+texture = ExtResource("2_1yenu")
+expand_mode = 1
+
+[node name="Vertical" type="VBoxContainer" parent="imgs"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.5
+offset_top = -15.0
+offset_right = 112.5
+offset_bottom = 135.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(110, 80)
+size_flags_vertical = 4
+theme_override_constants/separation = 15
+alignment = 1
 
-[node name="Buttons" type="Node" parent="."]
-
-[node name="PLAY" type="Button" parent="Buttons"]
-offset_left = 64.0
-offset_top = 414.0
-offset_right = 264.0
-offset_bottom = 455.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="PLAY" type="Button" parent="imgs/Vertical"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("1_3csw2")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_x8nf5")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6dciy")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kbg4e")
 theme_override_styles/focus = SubResource("StyleBoxFlat_j53yt")
-text = "PLAY
+text = "START GAME
 "
 
-[node name="SETTINGS" type="Button" parent="Buttons"]
-offset_left = 142.0
-offset_top = 469.0
-offset_right = 342.0
-offset_bottom = 510.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="SETTINGS" type="Button" parent="imgs/Vertical"]
+layout_mode = 2
+mouse_default_cursor_shape = 16
 theme_override_fonts/font = ExtResource("1_3csw2")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_bvcok")
 theme_override_styles/hover = SubResource("StyleBoxFlat_1tk77")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_v7qqp")
 theme_override_styles/focus = SubResource("StyleBoxFlat_rpm6m")
-text = "SETTINGS
-"
+text = "SETTINGS"
 
-[node name="EXIT" type="Button" parent="Buttons"]
-offset_left = 65.0
-offset_top = 525.0
-offset_right = 265.0
-offset_bottom = 566.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="EXIT" type="Button" parent="imgs/Vertical"]
+layout_mode = 2
+mouse_default_cursor_shape = 8
 theme_override_fonts/font = ExtResource("1_3csw2")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_mu6ab")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6uv8u")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_vsy73")
 theme_override_styles/focus = SubResource("StyleBoxFlat_1iw4j")
-text = "EXIT
+text = "EXIT GAME
 "
+
+[node name="synth" type="AudioStreamPlayer2D" parent="imgs/Vertical"]
+position = Vector2(-313.5, 171)
+scale = Vector2(3.67053, -2.03041)
+stream = ExtResource("3_m02sm")
+volume_db = -5.0
+pitch_scale = 0.7
+
+[node name="music" type="Node" parent="."]
+
+[node name="static_anim\'" type="AudioStreamPlayer2D" parent="music"]
+volume_db = 8.0
+pitch_scale = 2.0
+
+[node name="bg_music_gg" type="AudioStreamPlayer2D" parent="music"]
+stream = ExtResource("9_2kxk3")
+pitch_scale = 0.8
 
 [node name="Title" type="Node" parent="."]
 
 [node name="Bg_title" type="Label" parent="Title"]
+material = SubResource("CanvasItemMaterial_el7q5")
 offset_left = -127.0
 offset_top = 99.0
 offset_right = 1290.0
@@ -214,6 +443,7 @@ vertical_alignment = 1
 uppercase = true
 
 [node name="fg_title" type="Label" parent="Title"]
+material = SubResource("CanvasItemMaterial_s6frq")
 offset_left = -121.0
 offset_top = 105.0
 offset_right = 1296.0
@@ -233,7 +463,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 
-[node name="Label" type="Label" parent="Title"]
+[node name="ver_2" type="Label" parent="Title"]
 offset_left = 840.0
 offset_top = 210.0
 offset_right = 978.0
@@ -252,13 +482,214 @@ text = " 2.0.0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="synth" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("3_m02sm")
-volume_db = -5.0
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_b0flt")
+}
 
-[connection signal="mouse_entered" from="Buttons/PLAY" to="." method="_on_play_mouse_entered"]
-[connection signal="pressed" from="Buttons/PLAY" to="." method="_on_play_pressed"]
-[connection signal="mouse_entered" from="Buttons/SETTINGS" to="." method="_on_settings_mouse_entered"]
-[connection signal="pressed" from="Buttons/SETTINGS" to="." method="_on_settings_pressed"]
-[connection signal="mouse_entered" from="Buttons/EXIT" to="." method="_on_exit_mouse_entered"]
-[connection signal="pressed" from="Buttons/EXIT" to="." method="_on_exit_pressed"]
+[node name="SettingsPanel" type="Panel" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = 55.0
+offset_right = 92.0
+offset_bottom = 257.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.884752, 0.631921)
+theme_override_styles/panel = SubResource("StyleBoxFlat_siere")
+
+[node name="Heading" type="Label" parent="SettingsPanel"]
+layout_mode = 1
+offset_left = 49.7314
+offset_top = 9.49486
+offset_right = 232.731
+offset_bottom = 62.4949
+theme_override_colors/font_color = Color(0.764706, 0.764706, 0.764706, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_outline_size = 5
+theme_override_constants/line_spacing = 10
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 30
+text = "OPTIONS"
+label_settings = SubResource("LabelSettings_3t7ld")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node" type="Node" parent="SettingsPanel"]
+
+[node name="Settings_save" type="Button" parent="SettingsPanel/Node"]
+z_index = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.275
+offset_top = -109.632
+offset_right = 102.725
+offset_bottom = -77.6318
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = ExtResource("10_2cdv0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_84sw3")
+text = " SAVE AND EXIT"
+icon_alignment = 1
+
+[node name="vol_rect" type="ColorRect" parent="SettingsPanel/Node"]
+offset_left = 185.0
+offset_top = 122.0
+offset_right = 225.0
+offset_bottom = 182.0
+scale = Vector2(19.5867, 0.576729)
+color = Color(0.380392, 0.380392, 0.380392, 1)
+
+[node name="Vol_slider" type="HSlider" parent="SettingsPanel/Node"]
+z_index = 1
+offset_left = 369.0
+offset_top = 132.0
+offset_right = 957.0
+offset_bottom = 148.0
+theme_override_styles/slider = SubResource("StyleBoxLine_mhrku")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_3dcq7")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_3dcq7")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("10_0ce4n")
+audio_bus_name = "Master"
+
+[node name="vol_label" type="Label" parent="SettingsPanel/Node"]
+z_index = 1
+offset_left = 195.0
+offset_top = 126.0
+offset_right = 288.0
+offset_bottom = 155.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 16
+text = " VOLUME "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="dificulty_rect" type="ColorRect" parent="SettingsPanel/Node"]
+offset_left = 185.0
+offset_top = 165.0
+offset_right = 225.0
+offset_bottom = 225.0
+scale = Vector2(19.5867, 0.576729)
+color = Color(0.380392, 0.380392, 0.380392, 1)
+
+[node name="dificulty_label" type="Label" parent="SettingsPanel/Node"]
+z_index = 1
+offset_left = 195.0
+offset_top = 168.0
+offset_right = 301.0
+offset_bottom = 197.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 16
+text = "DIFICULTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="dificulty" type="OptionButton" parent="SettingsPanel/Node"]
+z_index = 1
+offset_left = 698.0
+offset_top = 171.0
+offset_right = 952.0
+offset_bottom = 195.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/h_separation = 0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_mwudi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_20dya")
+alignment = 1
+item_count = 3
+selected = 2
+fit_to_longest_item = false
+allow_reselect = true
+popup/item_0/text = "MEDIUM"
+popup/item_0/id = 0
+popup/item_1/text = "HARD"
+popup/item_1/id = 1
+popup/item_2/text = "NO MERCY"
+popup/item_2/id = 2
+
+[node name="control_rect" type="ColorRect" parent="SettingsPanel/Node"]
+offset_left = 185.0
+offset_top = 210.0
+offset_right = 225.0
+offset_bottom = 270.0
+scale = Vector2(19.5867, 0.576729)
+color = Color(0.380392, 0.380392, 0.380392, 1)
+
+[node name="control_label" type="Label" parent="SettingsPanel/Node"]
+z_index = 1
+offset_left = 195.0
+offset_top = 214.0
+offset_right = 301.0
+offset_bottom = 243.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 16
+text = "CONTROLS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="controls" type="MenuButton" parent="SettingsPanel/Node"]
+z_index = 1
+offset_left = 699.0
+offset_top = 215.0
+offset_right = 953.0
+offset_bottom = 239.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/h_separation = 0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_3csw2")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_mwudi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_20dya")
+text = "CLICK TO VIEW "
+switch_on_hover = true
+item_count = 5
+popup/item_0/text = "MOVEMENT          W/A/S/D"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "SHOOT                      LMB"
+popup/item_1/id = 1
+popup/item_1/disabled = true
+popup/item_2/text = "SPRINT                      SHIFT"
+popup/item_2/id = 2
+popup/item_2/disabled = true
+popup/item_3/text = "CROUCH                  CTRL / T"
+popup/item_3/id = 3
+popup/item_3/disabled = true
+popup/item_4/text = "RESTART                    TAB"
+popup/item_4/id = 4
+popup/item_4/disabled = true
+
+[connection signal="mouse_entered" from="imgs/Vertical/PLAY" to="." method="_on_play_mouse_entered"]
+[connection signal="pressed" from="imgs/Vertical/PLAY" to="." method="_on_play_pressed"]
+[connection signal="mouse_entered" from="imgs/Vertical/SETTINGS" to="." method="_on_settings_mouse_entered"]
+[connection signal="pressed" from="imgs/Vertical/SETTINGS" to="." method="_on_settings_pressed"]
+[connection signal="mouse_entered" from="imgs/Vertical/EXIT" to="." method="_on_exit_mouse_entered"]
+[connection signal="pressed" from="imgs/Vertical/EXIT" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="SettingsPanel/Node/Settings_save" to="." method="_on_settings_save_pressed"]
+[connection signal="value_changed" from="SettingsPanel/Node/Vol_slider" to="SettingsPanel/Node/Vol_slider" method="_on_value_changed"]

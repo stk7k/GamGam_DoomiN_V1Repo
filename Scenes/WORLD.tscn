@@ -1,14 +1,14 @@
 [gd_scene load_steps=27 format=3 uid="uid://b86rhoiuxpf2j"]
 
+[ext_resource type="Texture2D" uid="uid://cholp0c7rtim1" path="res://models/textures/idk_assets/sky_04_2k.png" id="1_gxwyd"]
 [ext_resource type="PackedScene" uid="uid://dieiiqh1kylrv" path="res://Scenes/Main_Character.tscn" id="1_ra8yf"]
-[ext_resource type="Texture2D" uid="uid://cholp0c7rtim1" path="res://models/textures/sky_04_2k.png" id="1_xo1xn"]
+[ext_resource type="Texture2D" uid="uid://ig2lcj3fe855" path="res://models/textures/idk_assets/texture_09.png" id="2_c26gu"]
 [ext_resource type="PackedScene" uid="uid://ckuy8ecn8makc" path="res://Scenes/enemy.tscn" id="2_vapev"]
 [ext_resource type="PackedScene" uid="uid://3cpgnlfpokbg" path="res://Scenes/flying_eye_enemy.tscn" id="3_aqrsi"]
 [ext_resource type="PackedScene" uid="uid://dvfeaaiclukde" path="res://Scenes/new_barrel.tscn" id="5_hd2iq"]
 [ext_resource type="PackedScene" uid="uid://cfmkb0a3s25io" path="res://Scenes/enemy_spwaner.tscn" id="5_lvxqi"]
 [ext_resource type="PackedScene" uid="uid://gas0g6vqj24u" path="res://Scenes/eye_enemy.tscn" id="5_w3o3o"]
 [ext_resource type="PackedScene" uid="uid://c8w1e5gi7xvmd" path="res://Scenes/barrel_spwaner.tscn" id="7_q62j1"]
-[ext_resource type="Texture2D" uid="uid://ig2lcj3fe855" path="res://models/textures/texture_09.png" id="8_76rm8"]
 [ext_resource type="PackedScene" uid="uid://bhdw5ldwpckpm" path="res://Scenes/crane_model.tscn" id="11_a4gwl"]
 [ext_resource type="PackedScene" uid="uid://bowbehfivvhp0" path="res://Scenes/container_blue.tscn" id="11_dsbdr"]
 [ext_resource type="PackedScene" uid="uid://cpd6wnehogfgd" path="res://Scenes/container_red.tscn" id="12_0qqx4"]
@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://dw35hh54oyv0a" path="res://models/sounds/bgm1.mp3" id="15_3p4es"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5bhrb"]
-panorama = ExtResource("1_xo1xn")
+panorama = ExtResource("1_gxwyd")
 
 [sub_resource type="Sky" id="Sky_2f4so"]
 sky_material = SubResource("PanoramaSkyMaterial_5bhrb")
@@ -39,7 +39,7 @@ fog_sky_affect = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbuqu"]
 albedo_color = Color(0.380392, 0.380392, 0.380392, 1)
-albedo_texture = ExtResource("8_76rm8")
+albedo_texture = ExtResource("2_c26gu")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
@@ -50,7 +50,7 @@ albedo_color = Color(0.8, 0.32549, 0, 1)
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yhrfc"]
-albedo_texture = ExtResource("8_76rm8")
+albedo_texture = ExtResource("2_c26gu")
 uv1_triplanar = true
 uv1_world_triplanar = true
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://ch6dx6fkn405c"]
 
-[ext_resource type="PackedScene" uid="uid://bjjiwf6mx1slt" path="res://models/textures/builduing.glb" id="1_30u3h"]
-[ext_resource type="PackedScene" uid="uid://bsqtu6yf0wiiq" path="res://models/textures/warehouse.glb" id="2_aafrj"]
+[ext_resource type="PackedScene" uid="uid://bjjiwf6mx1slt" path="res://models/textures/idk_assets/builduing.glb" id="1_30u3h"]
+[ext_resource type="PackedScene" uid="uid://bsqtu6yf0wiiq" path="res://models/textures/idk_assets/warehouse.glb" id="2_aafrj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f61nh"]
 

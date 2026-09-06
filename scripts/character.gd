@@ -20,6 +20,7 @@ extends CharacterBody3D
 @onready var label_death_screen = $"CanvasLayer/death_screen/Panel/dead-screen"
 @onready var label_tips = $CanvasLayer/death_screen/tips
 @onready var boom = $CanvasLayer/boom
+@onready var game_over = $game_over
 
 
 @onready var slide_timer = $slide_timer
@@ -194,8 +195,9 @@ func _physics_process(delta):
 	
 	# End GAME + Restart GAME
 	if Input.is_action_just_pressed("escape"):
-		#get_tree().quit()
-		_on_button_exit_pressed()
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+		
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
 		
@@ -361,6 +363,7 @@ func killed():
 	if(health >=0):
 		dead = true
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		game_over.play()
 		death_screen.show()
 		bg_music.stop()
 		label_death_screen.text = " ☠ YOU'RE  DEAD ☠ "
@@ -390,3 +393,8 @@ func _on_button_exit_pressed():
 
 func _on_killzone_body_entered(_body):
 	killed()
+
+
+
+
+#400 lines of code done_ on 4/09/26 

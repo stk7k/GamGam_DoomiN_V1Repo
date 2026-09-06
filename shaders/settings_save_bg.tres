@@ -1,0 +1,14 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://civ2gy4e6rloa"]
+
+[resource]
+bg_color = Color(0.129412, 0.262745, 0.211765, 1)
+border_width_left = 14
+border_width_top = 3
+border_width_right = 14
+border_width_bottom = 6
+border_color = Color(0.109804, 0.223529, 0.184314, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 12
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 12

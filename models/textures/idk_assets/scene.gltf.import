@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bjjiwf6mx1slt"
-path="res://.godot/imported/builduing.glb-27997c9a4b5b0c0040f2d4944b5814a5.scn"
+uid="uid://bcakn4v23c6hj"
+path="res://.godot/imported/scene.gltf-aac17b3b26e623fb21a030fcc057b9f9.scn"
 
 [deps]
 
-source_file="res://models/textures/builduing.glb"
-dest_files=["res://.godot/imported/builduing.glb-27997c9a4b5b0c0040f2d4944b5814a5.scn"]
+source_file="res://models/textures/idk_assets/scene.gltf"
+dest_files=["res://.godot/imported/scene.gltf-aac17b3b26e623fb21a030fcc057b9f9.scn"]
 
 [params]
 
