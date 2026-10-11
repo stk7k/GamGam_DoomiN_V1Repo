@@ -1,0 +1,91 @@
+[gd_scene load_steps=7 format=3 uid="uid://c6blamuf1yhl3"]
+
+[ext_resource type="Script" path="res://scripts/trolley.gd" id="1_clk4e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpmka"]
+albedo_color = Color(1, 0.2, 0.2, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0r1ti"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a83y2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1pb2"]
+albedo_color = Color(1, 0.458824, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ssc33"]
+
+[node name="Trolley" type="Area3D"]
+script = ExtResource("1_clk4e")
+
+[node name="ARROWS" type="Node3D" parent="."]
+
+[node name="arrow" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.536748, 0.670213, 0.00946421, -0.268054, 1.34194, -0.00720113, -0.00699216, 0.00331192, 1.00258, -5.56225, 0.460633, 0.0905576)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow2" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.464966, -0.948043, 0.00174995, 0.379218, 1.16242, 9.02154e-11, -0.00081152, 0.00165465, 1.00265, -5.45454, -0.475, 0.091)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow3" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.536748, 0.670213, 0.00946421, -0.268054, 1.34194, -0.00720113, -0.00699216, 0.00331192, 1.00258, -3.24899, 0.460633, 0.0905576)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow4" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.464966, -0.948043, 0.00174995, 0.379218, 1.16242, 9.02154e-11, -0.00081152, 0.00165465, 1.00265, -3.14127, -0.475, 0.091)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow5" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.536748, 0.670213, 0.00946421, -0.268054, 1.34194, -0.00720113, -0.00699216, 0.00331192, 1.00258, -0.521706, 0.460633, 0.0905576)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow6" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.464966, -0.948043, 0.00174995, 0.379218, 1.16242, 9.02154e-11, -0.00081152, 0.00165465, 1.00265, -0.413991, -0.475, 0.091)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow7" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.536748, 0.670213, 0.00946421, -0.268054, 1.34194, -0.00720113, -0.00699216, 0.00331192, 1.00258, 2.36049, 0.460633, 0.0905576)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow8" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.464966, -0.948043, 0.00174995, 0.379218, 1.16242, 9.02154e-11, -0.00081152, 0.00165465, 1.00265, 2.4682, -0.475, 0.091)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow9" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.536748, 0.670213, 0.00946421, -0.268054, 1.34194, -0.00720113, -0.00699216, 0.00331192, 1.00258, 5.39765, 0.460633, 0.0905576)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="arrow10" type="MeshInstance3D" parent="ARROWS"]
+transform = Transform3D(0.464966, -0.948043, 0.00174995, 0.379218, 1.16242, 9.02154e-11, -0.00081152, 0.00165465, 1.00265, 5.50537, -0.475, 0.091)
+material_override = SubResource("StandardMaterial3D_qpmka")
+mesh = SubResource("QuadMesh_0r1ti")
+skeleton = NodePath("")
+
+[node name="collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 3, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("BoxShape3D_a83y2")
+
+[node name="body" type="MeshInstance3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 3, 0, 0, 0, 0.1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_w1pb2")
+mesh = SubResource("BoxMesh_ssc33")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,7 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://cdqryo78r1taf"]
+[gd_scene load_steps=4 format=3 uid="uid://cdqryo78r1taf"]
 
 [ext_resource type="PackedScene" uid="uid://dieiiqh1kylrv" path="res://Scenes/Main_Character.tscn" id="1_muyoy"]
-[ext_resource type="PackedScene" uid="uid://3cpgnlfpokbg" path="res://Scenes/flying_eye_enemy.tscn" id="2_0w4mm"]
 [ext_resource type="PackedScene" uid="uid://b6xutsm0fivq8" path="res://Scenes/shooter_enemy.tscn" id="3_ba73g"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v8mr2"]
@@ -21,14 +20,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_v8mr2")
 use_collision = true
-
-[node name="FLYING_EYE_ENEMY" parent="." instance=ExtResource("2_0w4mm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.23091, -7.56672)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 4.92826, 0, 0, 0, 1, 0, 1.67543, 5.79676)
-use_collision = true
-size = Vector3(1, 0.540792, 1)
 
 [node name="nigg" type="Node3D" parent="."]
 
@@ -51,6 +42,26 @@ size = Vector3(1, 0.540792, 1)
 transform = Transform3D(1, 0, 0, 0, 4.92826, 0, 0, 0, 1, 26.2395, 1.67543, -32.5358)
 use_collision = true
 size = Vector3(1, 0.540792, 1)
+
+[node name="wall_run" type="CSGBox3D" parent="nigg"]
+transform = Transform3D(25, 0, 0, 0, 2, 0, 0, 0, 0.1, -7.7974, 6.15795, -9.59061)
+use_collision = true
+size = Vector3(1, 1.57722, 1)
+
+[node name="wall_run2" type="CSGBox3D" parent="nigg"]
+transform = Transform3D(25, 0, 0, 0, 2, 0, 0, 0, 0.1, 10.8204, 6.15795, -15.9228)
+use_collision = true
+size = Vector3(1, 1.57722, 1)
+
+[node name="ramp" type="CSGPolygon3D" parent="nigg"]
+transform = Transform3D(-5, 0, -4.52987e-07, 0, 3.5, 0, 7.54979e-07, 0, -3, 31.6974, 0.5, -13.2542)
+use_collision = true
+polygon = PackedVector2Array(0, 0, -1.01039, 0.005234, 1, 1, 1, 0)
+
+[node name="ramp2" type="CSGPolygon3D" parent="nigg"]
+transform = Transform3D(5, 0, 0, 0, 3.5, 0, 0, 0, 3, -25.7275, 0.5, -10.2273)
+use_collision = true
+polygon = PackedVector2Array(0, 0, -1.01039, 0.005234, 1, 1, 1, 0)
 
 [node name="shooter_enemy" parent="." instance=ExtResource("3_ba73g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.341, 2, 10.3735)

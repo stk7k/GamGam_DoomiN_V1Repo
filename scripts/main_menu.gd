@@ -47,7 +47,7 @@ func _ready():
 	label.visible = true
 	
 
-func _process(delta):
+func _process(_delta):
 	fg_title.modulate.a = 0.8
 
 

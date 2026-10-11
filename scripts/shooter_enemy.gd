@@ -18,7 +18,7 @@ var separation
 func _ready():
 	add_to_group("enemies")
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	
 	pass
 		

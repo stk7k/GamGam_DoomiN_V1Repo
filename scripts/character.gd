@@ -31,14 +31,14 @@ extends CharacterBody3D
 
 @export var tracer_scene: PackedScene
 #############  HUD SWAY
-@export var sway_amount = 120.0       # how far the gun shifts, in pixels
+@export var sway_amount = 120.0       # how far the GUN shifts, in pixels
 @export var sway_smoothing = 8.0     # how quickly it follows/returns
 @export var sway_max_offset = 85.0   # clamp so it doesn't fly off-screen on fast flicks
 var gun_base_origin: Vector2
 # for labels ---------------
-@export var label_sway_amount = 15.0       # how far the gun shifts, in pixels
+@export var label_sway_amount = 4.0       # how far the LABEL shifts, in pixels
 @export var label_sway_smoothing = 2.0     # how quickly it follows/returns
-@export var label_sway_max_offset = 15.0
+@export var label_sway_max_offset = 4.0
 var label_count_origin: Vector2
 var label_timer_origin: Vector2
 #############
@@ -59,6 +59,11 @@ var air_left = 20
 var sprint_speed = 30
 
 var health = 5
+
+var wall_run
+var wall_run_speed = 15.0
+var wall_run_jumpPush = 18.0
+var last_wall_run := Vector3.ZERO
 
 var shoot_freq = 1
 var bob_time = 0.0
@@ -103,10 +108,36 @@ func _unhandled_input(event):
 	
 func _physics_process(delta):	
 
-	if Input.is_action_pressed("fyi"):
-		get_tree().change_scene_to_file("res://Scenes/fyi.tscn")
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	#	##### ### WALL RUN CODE ### #####
+	if is_on_wall() and not is_on_floor():
+			wall_run = true
+			velocity.y = 0.0
+			var wall_normal = get_wall_normal()
+			
+			var side = sign(wall_normal.dot(global_transform.basis.x))
+			var roll = -side * deg_to_rad(12.0)
+			camera_3d.rotation.z = lerp(camera_3d.rotation.z, roll, 14.0 * delta)
+			
+			var wall_dir = wall_normal.cross(Vector3.UP) ## -1 for right, 1 for left
+			if wall_dir.dot(-global_transform.basis.z) < 0:
+				wall_dir = -wall_dir
+			
+			if wall_run and Input.is_action_just_pressed("jump"):
+				#velocity = get_wall_normal() * wall_run_jumpPush + Vector3.UP * JUMP_VELOCITY
+				#var run = wall_dir * wall_run_jumpPush - wall_normal * 3.0
+				var run = get_wall_normal() * wall_run_jumpPush + Vector3.UP * JUMP_VELOCITY
+				velocity.x = run.x
+				velocity.y = 0.0
+				velocity.z = run.z
+				
+				
+	else:
+		wall_run = false
+		last_wall_run = Vector3.ZERO
+		velocity = velocity
 		
+	if Input.is_action_pressed("fyi"):
+		get_tree().quit()
 	
 	if is_on_floor() and direction.length() > 0.1:
 		#bob_time += delta * SPEED 
@@ -159,7 +190,8 @@ func _physics_process(delta):
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var leftright_dir = Input.get_vector("left", "right" , "fyi", "fyi_back")
 	var target_roll = -leftright_dir.x * deg_to_rad(5.5) 
-	camera_3d.rotation.z = lerp(camera_3d.rotation.z, target_roll, 10.0 * delta)
+	if not wall_run:
+		camera_3d.rotation.z = lerp(camera_3d.rotation.z, target_roll, 10.0 * delta)
 	
 	if is_on_floor():
 		direction = (global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -304,6 +336,7 @@ func shoot():   ##SHOOT METHOD
 			if ground_shoot > 0:  ##looking down degree
 				velocity.y = 11.0 #force of jump
 				gravity = 20.0
+	
 
 func apply_explosion_force(_force: float):
 	velocity.y = 12.0
