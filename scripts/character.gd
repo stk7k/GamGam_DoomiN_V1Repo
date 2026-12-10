@@ -7,12 +7,17 @@ extends CharacterBody3D
 @onready var gun_anim = $CanvasLayer/GunBase/GUN_ANIM   ###########
 @onready var gun_anim_2 = $CanvasLayer/GunBase/GUN_ANIM2
 
+@onready var frisbee_pos = $neck/head/pos
+
 @onready var crosshair = $CanvasLayer/CROSSHAIR
 @onready var ray_cast_3d = $neck/head/RayCast3D
 @onready var gun_shot = $"GUN SHOT"
 @onready var ground_shoot_timer = $ground_shoot_timer
 @onready var label_ground_count = $CanvasLayer/ground_count
 @onready var label_ground_timer = $CanvasLayer/ground_timer
+@onready var highest_score = $CanvasLayer/death_screen/Panel/HighestScore
+@onready var highest_score_2 = $CanvasLayer/death_screen/Panel/HighestScore2
+
 @onready var fps_count = $CanvasLayer/fps_count
 @onready var death_screen = $CanvasLayer/death_screen
 @onready var label_score = $CanvasLayer/death_screen/Panel/score
@@ -21,6 +26,7 @@ extends CharacterBody3D
 @onready var label_tips = $CanvasLayer/death_screen/tips
 @onready var boom = $CanvasLayer/boom
 @onready var game_over = $game_over
+@onready var fireball = $fireball
 
 
 @onready var slide_timer = $slide_timer
@@ -73,6 +79,24 @@ var gun_bob_amplitude = 80.0
 var gun_bob_frequency = 5.0
 var gun_bob_y = 0.0
 var bob_target = 0.0
+
+static var Hkills = 0
+static var Htime = 0.0
+
+var frisbee_scene = preload("res://Scenes/frisbee.tscn")
+var frisbee_out := false
+
+func throw_frisbee() -> void:
+	if frisbee_out: return
+	frisbee_out = true
+	var f = frisbee_scene.instantiate()
+	get_tree().current_scene.add_child(f)
+	#f.global_position = frisbee_pos.global_position   # your camera node
+	var cam_basis = frisbee_pos.global_transform.basis
+	f.global_position = frisbee_pos.global_position + (-cam_basis.z * 1.0) - (cam_basis.y * 0.3)
+	f.start(self, -cam_basis.z)
+	f.tree_exited.connect(func(): frisbee_out = false)
+
 
 func _ready():
 	Engine.max_fps = 90
@@ -138,6 +162,10 @@ func _physics_process(delta):
 		
 	if Input.is_action_pressed("fyi"):
 		get_tree().quit()
+		
+	if Input.is_action_pressed("AltWeapon"):
+		fireball.play()
+		throw_frisbee()
 	
 	if is_on_floor() and direction.length() > 0.1:
 		#bob_time += delta * SPEED 
@@ -394,6 +422,10 @@ func killed():
 	if dead:
 		return
 	if(health >=0):
+		if ground_shoot > Hkills and time_left > Htime:
+			Hkills = ground_shoot
+			Htime = time_left
+			
 		dead = true
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		game_over.play()
@@ -401,6 +433,8 @@ func killed():
 		bg_music.stop()
 		label_death_screen.text = " ☠ YOU'RE  DEAD ☠ "
 		label_score.text = " %d  KILLS IN  %0.2f  SEC" %[ground_shoot, time_left]
+		highest_score.text = "HIGHEST: %d  KILLS IN  %0.2f  SEC" %[Hkills, Htime]
+		highest_score_2.text = "HIGHEST: %d  KILLS IN  %0.2f  SEC" %[Hkills, Htime]
 		var phrase = randi_range(1,12)  # MATCH+1 ALWAYS
 		match phrase:
 			1: label_tips.text = "PRO TIP - BEFRIENDING AN EXPLOSIVE BARREL IS NOT A GOOD IDEA"

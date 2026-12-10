@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://dieiiqh1kylrv"]
+[gd_scene load_steps=35 format=3 uid="uid://dieiiqh1kylrv"]
 
 [ext_resource type="Script" path="res://scripts/character.gd" id="1_rtr1v"]
 [ext_resource type="PackedScene" uid="uid://l8u3iqgj6tr7" path="res://Scenes/tracer.tscn" id="2_2ldw0"]
@@ -11,8 +11,10 @@
 [ext_resource type="AudioStream" uid="uid://c45pfl2qhv775" path="res://models/sounds/blah.mp3" id="8_okroi"]
 [ext_resource type="FontFile" uid="uid://c7xiila3ujvsd" path="res://models/textures/fonts/Wahyu and Sani Co. - Genera SemiBold.ttf" id="9_i1nup"]
 [ext_resource type="FontFile" uid="uid://b7ttj4x7ughx4" path="res://models/textures/fonts/Ka-Boing!.ttf" id="10_6a61k"]
+[ext_resource type="FontFile" uid="uid://bww1cj71y6gug" path="res://models/textures/fonts/Platinum Sign Under.ttf" id="10_e5arv"]
 [ext_resource type="AudioStream" uid="uid://dw35hh54oyv0a" path="res://models/sounds/bgm1.mp3" id="12_8vwou"]
 [ext_resource type="AudioStream" uid="uid://dwdngelk7lhc5" path="res://models/sounds/game_over_mp3.mp3" id="13_yqrmc"]
+[ext_resource type="AudioStream" uid="uid://dmm1nxv74bo5c" path="res://models/sounds/fireball_trimmed.mp3" id="14_thw4j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_muv05"]
 
@@ -21,6 +23,8 @@ radius = 0.453755
 height = 1.04725
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1g7u2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_bo6dx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_303tl"]
 atlas = ExtResource("4_umsuq")
@@ -72,7 +76,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"shoot",
-"speed": 30.0
+"speed": 24.0
 }]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5sho1"]
@@ -168,7 +172,12 @@ target_position = Vector3(0, 0, -100)
 collision_mask = 3
 
 [node name="Camera3D" type="Camera3D" parent="neck/head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82283, -0.177836)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0290194, 0.783511, -0.137506)
+
+[node name="pos" type="MeshInstance3D" parent="neck/head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.591511, 0.00201416, -1.09373)
+visible = false
+mesh = SubResource("SphereMesh_bo6dx")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -420,6 +429,42 @@ text = "REPORT BUGS"
 underline = 1
 uri = "https://docs.google.com/forms/d/e/1FAIpQLSc8sMjH-znZn-pE8BOIKoJlsxmDZAVvmhQN2kLRsWZcY8aDvA/viewform?usp=publish-editor"
 
+[node name="HighestScore" type="Label" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 178.0
+offset_right = 38.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.466667, 0.466667, 0.466667, 1)
+theme_override_fonts/font = ExtResource("10_e5arv")
+theme_override_font_sizes/font_size = 22
+text = "HIGH SCORE"
+
+[node name="HighestScore2" type="Label" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = 178.0
+offset_right = 38.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_vwlfj")
+theme_override_font_sizes/font_size = 22
+text = "HIGH SCORE"
+
 [node name="tips" type="Label" parent="CanvasLayer/death_screen"]
 layout_mode = 1
 anchors_preset = 7
@@ -493,6 +538,10 @@ volume_db = -40.0
 [node name="game_over" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("13_yqrmc")
 volume_db = -25.0
+
+[node name="fireball" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("14_thw4j")
+volume_db = -20.0
 
 [connection signal="pressed" from="CanvasLayer/death_screen/Panel/button_restart" to="." method="_on_button_restart_pressed"]
 [connection signal="pressed" from="CanvasLayer/death_screen/Panel/button_exit" to="." method="_on_button_exit_pressed"]
