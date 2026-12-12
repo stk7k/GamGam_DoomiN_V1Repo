@@ -1,42 +1,39 @@
 extends CharacterBody3D
 
-@onready var animated_sprite_3d = $AnimatedSprite3D
+
 @onready var player: CharacterBody3D = get_tree().get_first_node_in_group("player")
 @onready var collision_shape_3d = $CollisionShape3D
-
-@export var move_speed = 8.0  ###ENEMY WALKING SPEED
-@export var attack_range = 5.0
-@export var seperation_radius = 90.0
-@export var seperation_strength = 8.0
-@export var min_distance_to_player = 1.0
-
-
+const THROW_COOLDOWN := 5.0
+const THROW_RANGE := 35.0
+var throw_timer := 5.0
+var frisbee_out := false
+var frisbee_scene = preload("res://Scenes/enemy_frisbee.tscn")
 var dead = false
-var enemy_health = 1
-var separation
+
+func try_throw(delta: float) -> void:
+		throw_timer -= delta
+		if throw_timer > 0.0 or frisbee_out:
+			return
+		
+		if player == null or global_position.distance_to(player.global_position) > THROW_RANGE:
+			return
+		throw_timer = THROW_COOLDOWN
+		frisbee_out = true
+		var f = frisbee_scene.instantiate()
+		get_tree().current_scene.add_child(f)
+		f.global_position = global_position + Vector3.UP
+		f.start(self, player)
 
 func _ready():
 	add_to_group("enemies")
-
+	collision_shape_3d.disabled = false
+	
 func _physics_process(_delta):
+	try_throw(0.1)
 	
-	pass
-		
-
 func kill():
-	$AnimatedSprite3D.modulate = Color.RED
 	dead = true
-#	animated_sprite_3d.play("shooter_die")
-	
-#	collision_shape_3d.disabled = true
 	if dead:
-		#await animated_sprite_3d.animation_finished
-		await get_tree().create_timer(0.2).timeout
-		animated_sprite_3d.modulate = Color.WEB_GREEN
-#		return
-#	animated_sprite_3d.modulate = Color.RED
-#	await get_tree().create_timer(0.2).timeout
-#	if not dead:
-#		animated_sprite_3d.modulate = Color.WHITE
-	
-
+		collision_shape_3d.disabled = true
+		queue_free()
+		return

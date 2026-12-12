@@ -1,0 +1,102 @@
+[gd_scene load_steps=13 format=3 uid="uid://bohxrbu1m8x2y"]
+
+[ext_resource type="AudioStream" uid="uid://da0y3etvj17yv" path="res://models/sounds/grenade_trimmed.mp3" id="1_1manh"]
+[ext_resource type="Script" path="res://scripts/enemy_frisbee.gd" id="1_crc4v"]
+[ext_resource type="AudioStream" uid="uid://dmm1nxv74bo5c" path="res://models/sounds/fireball_trimmed.mp3" id="3_ficj4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ecf6n"]
+albedo_color = Color(0.490949, 0, 0.0337605, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijbwj"]
+albedo_color = Color(0.454902, 0, 0.0313726, 1)
+roughness = 0.0
+emission_enabled = true
+emission = Color(0.85098, 0, 0, 1)
+emission_energy_multiplier = 6.74
+emission_operator = 1
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_2s74l"]
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_cmbnw"]
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_g54xy"]
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_d26oc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8daqq"]
+albedo_color = Color(0.869875, 0.348046, 3.85046e-07, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ta4j5"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_br4p3"]
+
+[node name="enemy_frisbee" type="CharacterBody3D"]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+script = ExtResource("1_crc4v")
+
+[node name="GPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.0857988, 1.77636e-15, 0, -1.77636e-15, 0.137186, 0.101843, 0, 0)
+material_override = SubResource("StandardMaterial3D_ecf6n")
+
+[node name="sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("1_1manh")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="frisbeeBody" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.25, 0, 0, 0, 0.1, 5.32907e-14, 0, -1.77636e-15, 3, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ijbwj")
+mesh = SubResource("TubeTrailMesh_2s74l")
+skeleton = NodePath("../..")
+
+[node name="frisbeeBody5" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(-5.46392e-08, 0, 3, 0, 0.1, 0, -1.25, 0, -1.31134e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ijbwj")
+mesh = SubResource("TubeTrailMesh_2s74l")
+skeleton = NodePath("../..")
+
+[node name="frisbeeBody2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.25, 0, 0, 0, -4.37114e-09, -2.25, 0, 0.1, -9.83506e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ijbwj")
+mesh = SubResource("TubeTrailMesh_cmbnw")
+skeleton = NodePath("../..")
+
+[node name="frisbeeBody3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.25, 0, 0, 0, 0.0707107, -1.32583, 0, 0.0707107, 1.32583, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ijbwj")
+mesh = SubResource("TubeTrailMesh_g54xy")
+skeleton = NodePath("../..")
+
+[node name="frisbeeBody4" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.25, 0, 0, 0, -0.0573576, -1.53591, 0, 0.0819152, -1.07546, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_ijbwj")
+mesh = SubResource("TubeTrailMesh_d26oc")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(-0.152579, 8.64932e-08, 5.09963e-09, -6.66943e-09, -2.84217e-14, -0.116666, -1.33389e-08, -0.989367, 0, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8daqq")
+mesh = SubResource("CylinderMesh_ta4j5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(-7.92715e-09, 8.52227e-08, 0.098571, -3.55271e-15, -0.974834, 8.61735e-09, 0.181352, 0, 4.30868e-09, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8daqq")
+mesh = SubResource("CylinderMesh_ta4j5")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(-7.92715e-09, 1.49035, -5.16525e-09, -5.32907e-15, -6.51453e-08, -0.118167, -0.181352, -6.51453e-08, 4.25899e-15, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_8daqq")
+mesh = SubResource("CylinderMesh_ta4j5")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+shape = SubResource("SphereShape3D_br4p3")
+
+[node name="trail_sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_ficj4")
+attenuation_model = 1
+volume_db = -10.0
+pitch_scale = 0.75

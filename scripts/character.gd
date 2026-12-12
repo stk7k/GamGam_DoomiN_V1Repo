@@ -27,6 +27,7 @@ extends CharacterBody3D
 @onready var boom = $CanvasLayer/boom
 @onready var game_over = $game_over
 @onready var fireball = $fireball
+@onready var elapsed_timer = $CanvasLayer/timer
 
 
 @onready var slide_timer = $slide_timer
@@ -188,7 +189,8 @@ func _physics_process(delta):
 	label_ground_count.text = "KILLS_  " + str(ground_shoot)
 	label_ground_timer.text = "_" + str(mags)
 	fps_count.text = "FPS_ %d"  %(Engine.get_frames_per_second())
-	
+	elapsed_timer.text = "%0.2f SEC" %[time_left]
+
 	crosshair.modulate = "WHITE"
 	crosshair.modulate.a = 0.5
 	crosshair.rotation = 0.0
@@ -388,7 +390,7 @@ func show_kill_popup(forced_text: String = ""):
 			6: boom.text = "GET WRECKED!"
 			7: boom.text = "EAT SHIT!"
 			8: boom.text = "GAWD DAMN"
-			9: boom.text = "YAMETE KUDASAI!"
+			9: boom.text = "MOIKKAI!"
 			10: boom.text = "SHIII"
 			11: boom.text = "GET A JOB BOZO"
 			12: boom.text = "DAMNN"
@@ -431,6 +433,7 @@ func killed():
 		game_over.play()
 		death_screen.show()
 		bg_music.stop()
+		elapsed_timer.modulate.a = 0.0
 		label_death_screen.text = " ☠ YOU'RE  DEAD ☠ "
 		label_score.text = " %d  KILLS IN  %0.2f  SEC" %[ground_shoot, time_left]
 		highest_score.text = "HIGHEST: %d  KILLS IN  %0.2f  SEC" %[Hkills, Htime]

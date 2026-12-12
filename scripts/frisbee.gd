@@ -2,12 +2,53 @@ extends Node3D
 
 const SPEED := 40.0
 const MAX_KILLS := 2
-const RANGE := 35.0
+const RANGE := 65.0
 
 var player: Node3D
 var MainChar
 var targets: Array = []
 @onready var sound = $sound
+
+func burst() -> void:
+	var p := CPUParticles3D.new()
+	get_tree().current_scene.add_child(p)   # not a child of the frisbee, it's about to be freed
+	p.global_position = global_position
+	p.one_shot = true
+	p.explosiveness = 1.0                   # all particles spawn at once
+	p.amount = 150
+	p.lifetime = 1.0
+	p.direction = Vector3.ZERO
+	p.spread = 180.0
+	p.gravity = Vector3.ZERO
+	p.initial_velocity_min = 4.0
+	p.initial_velocity_max = 9.0
+	p.damping_min = 6.0                     # slows them down fast, gives the "puff" look
+	p.damping_max = 10.0
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.0
+
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	mesh.radial_segments = 6
+	mesh.rings = 3
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(1.5, 0.9, 0.8)
+	mesh.material = mat
+	p.mesh = mesh
+
+	var curve := Curve.new()
+	curve.add_point(Vector2(0, 1))
+	curve.add_point(Vector2(1, 0))
+	p.scale_amount_curve = curve            # shrink to nothing
+
+	p.emitting = true
+	p.restart()
+	get_tree().create_timer(p.lifetime + 0.1).timeout.connect(p.queue_free)
+	queue_free()
+#	await get_tree().create_timer(p.lifetime + 0.1).timeout.connect(p.queue_free)
+#	queue_free()
 
 func _ready() -> void:
 	MainChar = get_tree().get_first_node_in_group("player")
@@ -23,16 +64,6 @@ func _ready() -> void:
 	trail.gravity = Vector3.ZERO
 	trail.scale_amount_min = 0.08
 	trail.scale_amount_max = 0.15
-
-#	var mesh := QuadMesh.new()
-#	mesh.size = Vector2(0.5, 0.6)
-#
-#	var mat := StandardMaterial3D.new()
-#	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-#	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-#	mat.albedo_color = Color(1, 0.9, 0.4)
-#	mesh.material = mat
-#	trail.mesh = mesh
 	
 	var mesh := SphereMesh.new()
 	mesh.radius = 0.8
@@ -68,8 +99,9 @@ func start(p: Node3D, dir: Vector3) -> void:
 	player = p
 	launch_dir = dir
 	var enemies = get_tree().get_nodes_in_group("enemies").filter(
-		func(e): return e.global_position.distance_to(global_position) < RANGE)
-		
+		func(e): return not e.is_in_group("enemy_projectile") \
+			and e.global_position.distance_to(global_position) < RANGE)
+			
 	enemies.sort_custom(func(a, b):
 		return a.global_position.distance_to(global_position) < b.global_position.distance_to(global_position))
 	targets = enemies.slice(0, MAX_KILLS)
@@ -86,21 +118,21 @@ func _physics_process(delta: float) -> void:
 	while not targets.is_empty() and not is_instance_valid(targets[0]):
 		targets.pop_front()
 
-	var goal: Vector3 = player.global_position + Vector3.UP if targets.is_empty() \
-		else targets[0].global_position
-	var to_goal := goal - global_position
+	if targets.is_empty():
+		sound.play()
+		burst()                      # use the same name as your function
+		return
+
+	var to_goal: Vector3 = targets[0].global_position - global_position
 
 	if to_goal.length() < 1.0:
-		if targets.is_empty():
-			queue_free()          # got back to player
-		else:
-			sound.play()
-			targets[0].kill()  # <- swap for your kill method
-			targets.pop_front()
-			MainChar.ground_shoot += 1
-			MainChar.show_kill_popup("FACE SMASHED!")
+		sound.play()
+		targets[0].kill()
+		targets.pop_front()
+		MainChar.ground_shoot += 1
+		MainChar.show_kill_popup("SMASHED FACE!")
 		return
 
 	global_position += to_goal.normalized() * SPEED * delta
-	rotate_x(12.0 * delta)        # spin
-	rotate_z(12.0 * delta) 
+	rotate_x(50.0 * delta)
+	rotate_z(50.0 * delta)

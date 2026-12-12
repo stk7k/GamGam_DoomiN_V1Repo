@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://dieiiqh1kylrv"]
+[gd_scene load_steps=36 format=3 uid="uid://dieiiqh1kylrv"]
 
 [ext_resource type="Script" path="res://scripts/character.gd" id="1_rtr1v"]
 [ext_resource type="PackedScene" uid="uid://l8u3iqgj6tr7" path="res://Scenes/tracer.tscn" id="2_2ldw0"]
@@ -80,6 +80,9 @@ animations = [{
 }]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5sho1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua3cr"]
+bg_color = Color(0, 0, 0, 0.466667)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlad4"]
 bg_color = Color(0, 0, 0, 0.819608)
@@ -329,6 +332,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Panel" type="Panel" parent="CanvasLayer/death_screen/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(23.44, 11.2)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ua3cr")
+
 [node name="dead-screen" type="Label" parent="CanvasLayer/death_screen/Panel"]
 layout_mode = 1
 anchors_preset = 8
@@ -418,11 +431,14 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_afxxg")
 text = "SCORE"
 
 [node name="g-form" type="LinkButton" parent="CanvasLayer/death_screen/Panel"]
-layout_mode = 0
-offset_left = 132.0
-offset_top = 307.0
-offset_right = 239.0
-offset_bottom = 347.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = -40.0
+offset_right = 128.0
+grow_vertical = 0
 theme_override_fonts/font = ExtResource("9_i1nup")
 theme_override_font_sizes/font_size = 15
 text = "REPORT BUGS"
@@ -515,6 +531,19 @@ theme_override_fonts/font = ExtResource("10_6a61k")
 theme_override_font_sizes/font_size = 65
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="timer" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -30.5
+offset_top = 5.0
+offset_right = 30.5
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("6_vwlfj")
+theme_override_font_sizes/font_size = 16
+text = "TIMER"
 
 [node name="GUN SHOT" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("8_okroi")

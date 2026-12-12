@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://b86rhoiuxpf2j"]
+[gd_scene load_steps=28 format=3 uid="uid://b86rhoiuxpf2j"]
 
 [ext_resource type="Texture2D" uid="uid://cholp0c7rtim1" path="res://models/textures/idk_assets/sky_04_2k.png" id="1_gxwyd"]
 [ext_resource type="PackedScene" uid="uid://dieiiqh1kylrv" path="res://Scenes/Main_Character.tscn" id="1_ra8yf"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cfmkb0a3s25io" path="res://Scenes/enemy_spwaner.tscn" id="5_lvxqi"]
 [ext_resource type="PackedScene" uid="uid://gas0g6vqj24u" path="res://Scenes/eye_enemy.tscn" id="5_w3o3o"]
 [ext_resource type="PackedScene" uid="uid://c8w1e5gi7xvmd" path="res://Scenes/barrel_spwaner.tscn" id="7_q62j1"]
+[ext_resource type="PackedScene" uid="uid://b6xutsm0fivq8" path="res://Scenes/shooter_enemy.tscn" id="8_yd1jt"]
 [ext_resource type="PackedScene" uid="uid://bhdw5ldwpckpm" path="res://Scenes/crane_model.tscn" id="11_a4gwl"]
 [ext_resource type="PackedScene" uid="uid://bowbehfivvhp0" path="res://Scenes/container_blue.tscn" id="11_dsbdr"]
 [ext_resource type="PackedScene" uid="uid://cpd6wnehogfgd" path="res://Scenes/container_red.tscn" id="12_0qqx4"]
@@ -85,17 +86,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4845, 0)
 
 [node name="enemy" type="Node3D" parent="."]
 
-[node name="FLYING_EYE_ENEMY2" parent="enemy" instance=ExtResource("3_aqrsi")]
-transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 7.79239, 12.4794, -30.9926)
-
 [node name="FLYING_EYE_ENEMY4" parent="enemy" instance=ExtResource("3_aqrsi")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -22.7937, 12.4794, 17.4569)
 
 [node name="ENEMY7" parent="enemy" instance=ExtResource("2_vapev")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -5.37236, 0.0500015, -29.5941)
-
-[node name="ENEMY8" parent="enemy" instance=ExtResource("2_vapev")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -32.3781, 0.0500015, -29.5941)
 
 [node name="enemy_spwaner" parent="enemy" instance=ExtResource("5_lvxqi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.46093, 45.5947)
@@ -108,6 +103,12 @@ enemy_scenes = Array[PackedScene]([ExtResource("3_aqrsi"), ExtResource("5_w3o3o"
 [node name="enemy_spwaner3" parent="enemy" instance=ExtResource("5_lvxqi")]
 transform = Transform3D(-0.135767, 0, -0.990741, 0, 1, 0, 0.990741, 0, -0.135767, -39.4323, 5.84089, 43.2895)
 enemy_scenes = Array[PackedScene]([ExtResource("2_vapev"), ExtResource("2_vapev")])
+
+[node name="shooter_enemy" parent="enemy" instance=ExtResource("8_yd1jt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8955, 0.938016, 0)
+
+[node name="shooter_enemy2" parent="enemy" instance=ExtResource("8_yd1jt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.26823, 0.938016, 28.3517)
 
 [node name="Elements" type="Node3D" parent="."]
 
