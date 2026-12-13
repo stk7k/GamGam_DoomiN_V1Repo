@@ -104,8 +104,6 @@ alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_t14ju")
 animation = &"barrel_blast"
 autoplay = "barrel_idle"
-frame = 8
-frame_progress = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(2, 0, 0, 0, 1.45131, 0, 0, 0, 2, 0, 0.264959, 0)

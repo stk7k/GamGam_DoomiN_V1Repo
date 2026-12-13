@@ -1,8 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://bohxrbu1m8x2y"]
+[gd_scene load_steps=25 format=3 uid="uid://bohxrbu1m8x2y"]
 
 [ext_resource type="AudioStream" uid="uid://da0y3etvj17yv" path="res://models/sounds/grenade_trimmed.mp3" id="1_1manh"]
 [ext_resource type="Script" path="res://scripts/enemy_frisbee.gd" id="1_crc4v"]
 [ext_resource type="AudioStream" uid="uid://dmm1nxv74bo5c" path="res://models/sounds/fireball_trimmed.mp3" id="3_ficj4"]
+[ext_resource type="Texture2D" uid="uid://cev5x70lhn8lq" path="res://models/textures/enemies/explosion.png" id="4_1efaj"]
+[ext_resource type="Texture2D" uid="uid://dkanf5ram38nv" path="res://models/textures/enemies/crosshair.png" id="5_1bkjr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ecf6n"]
 albedo_color = Color(0.490949, 0, 0.0337605, 1)
@@ -29,6 +31,82 @@ albedo_color = Color(0.869875, 0.348046, 3.85046e-07, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_ta4j5"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_br4p3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1o7n0"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(0, 0, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cq7ls"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(620, 0, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtcnr"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(1240, 0, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tewdm"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(1860, 0, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f25fn"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(0, 720, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jid4j"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(620, 720, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_if1sm"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(1240, 720, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hv8d6"]
+atlas = ExtResource("4_1efaj")
+region = Rect2(1860, 720, 620, 720)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km035"]
+atlas = ExtResource("5_1bkjr")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vtiwx"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1o7n0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cq7ls")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtcnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tewdm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f25fn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jid4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_if1sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hv8d6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km035")
+}],
+"loop": false,
+"name": &"enemyFrisbee_explode",
+"speed": 9.0
+}]
 
 [node name="enemy_frisbee" type="CharacterBody3D"]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
@@ -100,3 +178,12 @@ stream = ExtResource("3_ficj4")
 attenuation_model = 1
 volume_db = -10.0
 pitch_scale = 0.75
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+modulate = Color(1, 0.686275, 0.596078, 1)
+billboard = 2
+sprite_frames = SubResource("SpriteFrames_vtiwx")
+animation = &"enemyFrisbee_explode"
+frame = 8
+frame_progress = 1.0

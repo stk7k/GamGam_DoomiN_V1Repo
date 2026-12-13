@@ -7,8 +7,8 @@ extends Node3D
 
 func _ready():
 	pass
-func _physics_process(delta):
-	spwaner_lable_time_left.text = " SPAWNING IN : " + str(int(timer.time_left)) +" SEC"
+func _physics_process(_delta):
+	spwaner_lable_time_left.text =  " "+str(int(timer.time_left)) +" SEC "
 	spwaner_lable_time_left.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	
 func _on_timer_timeout():

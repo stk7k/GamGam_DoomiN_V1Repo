@@ -13,9 +13,11 @@ emission_enabled = true
 emission = Color(1, 0.25098, 0, 1)
 emission_energy_multiplier = 50.0
 
-[sub_resource type="SphereMesh" id="SphereMesh_4pwn5"]
+[sub_resource type="TorusMesh" id="TorusMesh_mjnih"]
+inner_radius = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4nug"]
+albedo_color = Color(0, 0.376471, 1, 1)
 albedo_texture = ExtResource("5_ubtuq")
 roughness = 0.0
 emission = Color(0.41516, 0.317857, 0.999977, 1)
@@ -32,24 +34,25 @@ wait_time = 8.0
 autostart = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.8, 0, 0, 0, -1.74846e-08, -4, 0, 0.4, -1.74846e-07, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_346dn")
-mesh = SubResource("SphereMesh_4pwn5")
+mesh = SubResource("TorusMesh_mjnih")
 
 [node name="spwaner_lable_time_left" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.74549, 0)
-text = "new wave spawning in 8 sec"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.95298, 0)
+text = " 8 sec "
 font = ExtResource("4_e11go")
 font_size = 200
 uppercase = true
 
 [node name="ring" type="MeshInstance3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, -4.37114e-10, -3, 0, 0.01, -1.31134e-07, 0, 0, 0)
+transform = Transform3D(5, 0, 0, 0, -1.09278e-09, -7.5, 0, 0.025, -3.27835e-07, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_j4nug")
 transparency = 0.4
 mesh = SubResource("CylinderMesh_pgxe8")
 
 [node name="ring2" type="MeshInstance3D" parent="."]
-transform = Transform3D(-8.74228e-08, -0.01, 0, -8.74228e-08, 1.91069e-17, -3, 2, -4.37114e-10, -1.31134e-07, 0, 0, 0)
+transform = Transform3D(5, 0, 0, 0, -1.09278e-09, -7.5, 0, 0.025, -3.27835e-07, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_j4nug")
 transparency = 0.4
 mesh = SubResource("CylinderMesh_pgxe8")

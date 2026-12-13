@@ -7,53 +7,20 @@ const RANGE := 65.0
 var player: Node3D
 var MainChar
 var targets: Array = []
+var bursting := false
 @onready var sound = $sound
+@onready var animated_sprite_3d = $AnimatedSprite3D
+@onready var fireball_audio = $fireball
 
-func burst() -> void:
-	var p := CPUParticles3D.new()
-	get_tree().current_scene.add_child(p)   # not a child of the frisbee, it's about to be freed
-	p.global_position = global_position
-	p.one_shot = true
-	p.explosiveness = 1.0                   # all particles spawn at once
-	p.amount = 150
-	p.lifetime = 1.0
-	p.direction = Vector3.ZERO
-	p.spread = 180.0
-	p.gravity = Vector3.ZERO
-	p.initial_velocity_min = 4.0
-	p.initial_velocity_max = 9.0
-	p.damping_min = 6.0                     # slows them down fast, gives the "puff" look
-	p.damping_max = 10.0
-	p.scale_amount_min = 0.5
-	p.scale_amount_max = 1.0
-
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.5
-	mesh.height = 1.0
-	mesh.radial_segments = 6
-	mesh.rings = 3
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(1.5, 0.9, 0.8)
-	mesh.material = mat
-	p.mesh = mesh
-
-	var curve := Curve.new()
-	curve.add_point(Vector2(0, 1))
-	curve.add_point(Vector2(1, 0))
-	p.scale_amount_curve = curve            # shrink to nothing
-
-	p.emitting = true
-	p.restart()
-	get_tree().create_timer(p.lifetime + 0.1).timeout.connect(p.queue_free)
-	queue_free()
-#	await get_tree().create_timer(p.lifetime + 0.1).timeout.connect(p.queue_free)
-#	queue_free()
+var trail : CPUParticles3D
+var p : CPUParticles3D
+var trail_orange = Color(3.0, 0.35, 0.02)
 
 func _ready() -> void:
+	trail = CPUParticles3D.new()
 	MainChar = get_tree().get_first_node_in_group("player")
-	var trail := CPUParticles3D.new()
 	add_child(trail)
+	fireball_audio.play()
 	trail.local_coords = false       # particles stay in world space
 	trail.amount = 70
 	trail.lifetime = 0.4
@@ -72,7 +39,7 @@ func _ready() -> void:
 	mesh.rings = 3
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(1.5, 0.9, 0.8)
+	mat.albedo_color = trail_orange			#Color(1.5, 0.9, 0.8)
 	mesh.material = mat
 	trail.mesh = mesh
 	trail.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
@@ -119,6 +86,7 @@ func _physics_process(delta: float) -> void:
 		targets.pop_front()
 
 	if targets.is_empty():
+		animated_sprite_3d.play("frisbee_explode")
 		sound.play()
 		burst()                      # use the same name as your function
 		return
@@ -127,6 +95,7 @@ func _physics_process(delta: float) -> void:
 
 	if to_goal.length() < 1.0:
 		sound.play()
+		burst()
 		targets[0].kill()
 		targets.pop_front()
 		MainChar.ground_shoot += 1
@@ -136,3 +105,55 @@ func _physics_process(delta: float) -> void:
 	global_position += to_goal.normalized() * SPEED * delta
 	rotate_x(50.0 * delta)
 	rotate_z(50.0 * delta)
+
+func burst() -> void:
+	p = CPUParticles3D.new()
+	get_tree().current_scene.add_child(p)   # not a child of the frisbee, it's about to be freed
+	p.global_position = global_position
+	p.one_shot = true
+	p.explosiveness = 1.0                   # all particles spawn at once
+	p.amount = 150
+	p.lifetime = 1.0
+	p.direction = Vector3.ZERO
+	p.spread = 180.0
+	p.gravity = Vector3.ZERO
+	p.initial_velocity_min = 4.0
+	p.initial_velocity_max = 9.0
+	p.damping_min = 6.0                     # slows them down fast, gives the "puff" look
+	p.damping_max = 10.0
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.0
+
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	mesh.radial_segments = 6
+	mesh.rings = 3
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = trail_orange
+	mesh.material = mat
+	p.mesh = mesh
+
+	var curve := Curve.new()
+	curve.add_point(Vector2(0, 1))
+	curve.add_point(Vector2(1, 0))
+	p.scale_amount_curve = curve            # shrink to nothing
+	
+	if bursting:
+		return
+	bursting = true
+	set_physics_process(false)      
+	$Body.hide()           # hide the frisbee model (your node name)
+	animated_sprite_3d.show()
+	animated_sprite_3d.play("frisbee_explode")
+	trail.emitting = false 
+	
+	
+	p.emitting = true
+	p.restart()
+	get_tree().create_timer(p.lifetime + 0.1).timeout.connect(p.queue_free)
+	await animated_sprite_3d.animation_finished
+	queue_free()
+#	await get_tree().create_timer(p.lifetime + 0.1).timeout.connect(p.queue_free)
+#	queue_free()

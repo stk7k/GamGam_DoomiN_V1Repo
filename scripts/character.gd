@@ -165,7 +165,7 @@ func _physics_process(delta):
 		get_tree().quit()
 		
 	if Input.is_action_pressed("AltWeapon"):
-		fireball.play()
+#		fireball.play()
 		throw_frisbee()
 	
 	if is_on_floor() and direction.length() > 0.1:
@@ -189,7 +189,6 @@ func _physics_process(delta):
 	label_ground_count.text = "KILLS_  " + str(ground_shoot)
 	label_ground_timer.text = "_" + str(mags)
 	fps_count.text = "FPS_ %d"  %(Engine.get_frames_per_second())
-	elapsed_timer.text = "%0.2f SEC" %[time_left]
 
 	crosshair.modulate = "WHITE"
 	crosshair.modulate.a = 0.5
@@ -257,8 +256,9 @@ func _physics_process(delta):
 	
 	# End GAME + Restart GAME
 	if Input.is_action_just_pressed("escape"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+		get_tree().quit()
+#		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+#		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 		
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
@@ -310,7 +310,7 @@ func _physics_process(delta):
 		
 	######################### air value
 	
-		
+	elapsed_timer.text = "%0.2f SEC" %[time_left]	
 	move_and_slide()
 
 

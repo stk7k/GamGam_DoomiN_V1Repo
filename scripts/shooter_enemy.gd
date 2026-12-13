@@ -3,6 +3,9 @@ extends CharacterBody3D
 
 @onready var player: CharacterBody3D = get_tree().get_first_node_in_group("player")
 @onready var collision_shape_3d = $CollisionShape3D
+@onready var animated_sprite_3d = $AnimatedSprite3D
+@onready var die_audio = $die
+
 const THROW_COOLDOWN := 5.0
 const THROW_RANGE := 35.0
 var throw_timer := 5.0
@@ -25,6 +28,7 @@ func try_throw(delta: float) -> void:
 		f.start(self, player)
 
 func _ready():
+	animated_sprite_3d.play("dragon_idle")
 	add_to_group("enemies")
 	collision_shape_3d.disabled = false
 	
@@ -34,6 +38,10 @@ func _physics_process(_delta):
 func kill():
 	dead = true
 	if dead:
+		die_audio.play()
+		animated_sprite_3d.play("dragon_die")
 		collision_shape_3d.disabled = true
+		animated_sprite_3d.modulate = Color.RED
+		await get_tree().create_timer(0.8).timeout
 		queue_free()
 		return

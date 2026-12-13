@@ -11,16 +11,19 @@ var returning := false
 var has_hit := false
 var dead = false
 var return_pos: Vector3
-var trail_color = Color(10.5, 0.04, 0.08)
+var trail_color = Color(6.5, 0.14, 0.08)
+var bursting := false
 
 @onready var trail_sound = $trail_sound
 @onready var sound = $sound
 @onready var collision_shape_3d = $CollisionShape3D
+@onready var animated_sprite_3d = $AnimatedSprite3D
 
-
+var p : CPUParticles3D
+var trail : CPUParticles3D
 
 func burst() -> void:
-	var p := CPUParticles3D.new()
+	p = CPUParticles3D.new()
 	get_tree().current_scene.add_child(p)   # not a child of the frisbee, it's about to be freed
 	p.global_position = global_position
 	p.one_shot = true
@@ -53,9 +56,19 @@ func burst() -> void:
 	curve.add_point(Vector2(1, 0))
 	p.scale_amount_curve = curve            # shrink to nothing
 
+	if bursting:
+		return
+	bursting = true
+	set_physics_process(false)      
+	$Body.hide()           # hide the frisbee model (your node name)
+	animated_sprite_3d.show()
+	animated_sprite_3d.play("enemyFrisbee_explode")
+	trail.emitting = false 
+
 	p.emitting = true
 	p.restart()
 	get_tree().create_timer(p.lifetime + 0.1).timeout.connect(p.queue_free)
+	await animated_sprite_3d.animation_finished
 	queue_free()
 
 func kill():
@@ -74,7 +87,7 @@ func _ready() -> void:
 	add_to_group("enemy_projectile")
 	
 	collision_shape_3d.disabled = false
-	var trail := CPUParticles3D.new()
+	trail = CPUParticles3D.new()
 	add_child(trail)
 	trail.local_coords = false       # particles stay in world space
 	trail.amount = 70
