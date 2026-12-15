@@ -20,13 +20,13 @@
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5bhrb"]
 panorama = ExtResource("1_gxwyd")
 
-[sub_resource type="Sky" id="Sky_2f4so"]
+[sub_resource type="Sky" id="Sky_n0qii"]
 sky_material = SubResource("PanoramaSkyMaterial_5bhrb")
 
 [sub_resource type="Environment" id="Environment_i1xlg"]
 background_mode = 2
 background_color = Color(0.227451, 0.454902, 1, 0.741176)
-sky = SubResource("Sky_2f4so")
+sky = SubResource("Sky_n0qii")
 tonemap_exposure = 0.8
 glow_enabled = true
 glow_intensity = 1.0

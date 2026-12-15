@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://dieiiqh1kylrv"]
+[gd_scene load_steps=37 format=3 uid="uid://dieiiqh1kylrv"]
 
 [ext_resource type="Script" path="res://scripts/character.gd" id="1_rtr1v"]
 [ext_resource type="PackedScene" uid="uid://l8u3iqgj6tr7" path="res://Scenes/tracer.tscn" id="2_2ldw0"]
@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://b7ttj4x7ughx4" path="res://models/textures/fonts/Ka-Boing!.ttf" id="10_6a61k"]
 [ext_resource type="FontFile" uid="uid://bww1cj71y6gug" path="res://models/textures/fonts/Platinum Sign Under.ttf" id="10_e5arv"]
 [ext_resource type="AudioStream" uid="uid://dw35hh54oyv0a" path="res://models/sounds/bgm1.mp3" id="12_8vwou"]
+[ext_resource type="PackedScene" uid="uid://bd4b8uoaag3bw" path="res://Scenes/pause_menu.tscn" id="12_oapt3"]
 [ext_resource type="AudioStream" uid="uid://dwdngelk7lhc5" path="res://models/sounds/game_over_mp3.mp3" id="13_yqrmc"]
 [ext_resource type="AudioStream" uid="uid://dmm1nxv74bo5c" path="res://models/sounds/fireball_trimmed.mp3" id="14_thw4j"]
 
@@ -544,6 +545,11 @@ grow_horizontal = 2
 theme_override_fonts/font = ExtResource("6_vwlfj")
 theme_override_font_sizes/font_size = 16
 text = "TIMER"
+
+[node name="Pause_menu" parent="CanvasLayer" instance=ExtResource("12_oapt3")]
+process_mode = 3
+visible = false
+z_index = 2
 
 [node name="GUN SHOT" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("8_okroi")

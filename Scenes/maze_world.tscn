@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://cgwpdwwk1yvbf"]
+
+[ext_resource type="Texture2D" uid="uid://cholp0c7rtim1" path="res://models/textures/idk_assets/sky_04_2k.png" id="1_c12g5"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_iwgul"]
+panorama = ExtResource("1_c12g5")
+
+[sub_resource type="Sky" id="Sky_2f4so"]
+sky_material = SubResource("PanoramaSkyMaterial_iwgul")
+
+[sub_resource type="Environment" id="Environment_fvow7"]
+background_mode = 2
+background_color = Color(0.227451, 0.454902, 1, 0.741176)
+sky = SubResource("Sky_2f4so")
+tonemap_exposure = 0.8
+glow_enabled = true
+glow_intensity = 1.0
+glow_mix = 0.3
+glow_bloom = 0.1
+fog_enabled = true
+fog_light_color = Color(0.760784, 0.411765, 0.223529, 0.741176)
+fog_light_energy = 0.2
+fog_density = 0.007
+fog_sky_affect = 0.8
+volumetric_fog_emission = Color(0.270588, 0.054902, 0, 1)
+volumetric_fog_sky_affect = 0.1
+
+[node name="Maze_World" type="Node3D"]
+
+[node name="ATMOSPHERE" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="ATMOSPHERE"]
+environment = SubResource("Environment_fvow7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="ATMOSPHERE"]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+light_color = Color(0.14902, 0.14902, 0.14902, 1)
+shadow_enabled = true

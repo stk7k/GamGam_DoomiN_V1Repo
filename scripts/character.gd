@@ -256,7 +256,7 @@ func _physics_process(delta):
 	
 	# End GAME + Restart GAME
 	if Input.is_action_just_pressed("escape"):
-		get_tree().quit()
+		get_tree().change_scene_to_file("res://Scenes/pause_menu.tscn")
 #		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 #		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 		
@@ -421,6 +421,7 @@ func shoot_anim_done():
 	can_shoot = true
 	
 func killed():
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if dead:
 		return
 	if(health >=0):
@@ -429,7 +430,6 @@ func killed():
 			Htime = time_left
 			
 		dead = true
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		game_over.play()
 		death_screen.show()
 		bg_music.stop()

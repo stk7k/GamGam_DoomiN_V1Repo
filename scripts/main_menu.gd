@@ -25,6 +25,7 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	get_tree().paused = false
 	animation_player.play("start_anim")
 	bg_music_gg.play()
 	settings_save.visible = false

@@ -1,0 +1,906 @@
+[gd_scene load_steps=20 format=3 uid="uid://bd4b8uoaag3bw"]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_ehndc"]
+[ext_resource type="Texture2D" uid="uid://c14kbm67v37u8" path="res://models/textures/cloud.png" id="1_yxnn3"]
+[ext_resource type="FontFile" uid="uid://c7xiila3ujvsd" path="res://models/textures/fonts/Wahyu and Sani Co. - Genera SemiBold.ttf" id="4_om4by"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fidvp"]
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 10
+
+[sub_resource type="Gradient" id="Gradient_hp6lv"]
+colors = PackedColorArray(1, 0.352941, 0.117647, 0.658824, 0.2, 0.243137, 1, 0.482353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jrfqy"]
+gradient = SubResource("Gradient_hp6lv")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_avoeo"]
+corner_radius_top_left = 6
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 6
+
+[sub_resource type="Gradient" id="Gradient_o4f4f"]
+colors = PackedColorArray(0.2, 0.243137, 1, 0.482353, 1, 0.352941, 0.117647, 0.658824)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dre58"]
+gradient = SubResource("Gradient_o4f4f")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ild4h"]
+corner_radius_top_left = 10
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 10
+
+[sub_resource type="Gradient" id="Gradient_jjpig"]
+colors = PackedColorArray(1, 0.352941, 0.117647, 0.658824, 0.2, 0.243137, 1, 0.482353)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_prrfr"]
+gradient = SubResource("Gradient_jjpig")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hoaar"]
+corner_radius_top_left = 6
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nfxcd"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s23ht"]
+
+[sub_resource type="Animation" id="Animation_w3uak"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("clouds:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.545098)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("paused_bg:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(231, 658)]
+}
+
+[sub_resource type="Animation" id="Animation_33ht0"]
+resource_name = "Roll_in"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("clouds:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.545098)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.5),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(-1199, 4), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("paused_bg:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.2),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Vector2(-97, 658), Vector2(231, 658)]
+}
+
+[sub_resource type="Animation" id="Animation_coqt5"]
+resource_name = "Roll_out"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("clouds:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0.545098), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(0.5),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1234, -9)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("paused_bg:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Vector2(231, 658), Vector2(-97, 658)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rhpee"]
+_data = {
+"RESET": SubResource("Animation_w3uak"),
+"Roll_in": SubResource("Animation_33ht0"),
+"Roll_out": SubResource("Animation_coqt5")
+}
+
+[node name="Pause_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ehndc")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_bottom = 5184.0
+grow_vertical = 2
+
+[node name="BG" type="ColorRect" parent="Body"]
+layout_mode = 2
+anchor_bottom = 1.0
+offset_right = 35.0
+offset_bottom = -1116.0
+grow_vertical = 2
+scale = Vector2(7.8, 3.6)
+color = Color(0.14902, 0.14902, 0.14902, 0.490196)
+
+[node name="BG2" type="ColorRect" parent="Body"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 150.0
+offset_bottom = -1116.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(7.8, 3.6)
+color = Color(0.14902, 0.14902, 0.14902, 0.109804)
+
+[node name="RESUME" type="Button" parent="Body"]
+clip_children = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 187.0
+offset_right = 148.0
+offset_bottom = 215.0
+scale = Vector2(1.5, 1.5)
+theme_override_colors/font_hover_color = Color(0.45098, 0.45098, 0.45098, 1)
+theme_override_colors/font_outline_color = Color(1, 0.352941, 0.117647, 0.658824)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_fidvp")
+text = "RESUME
+"
+alignment = 0
+text_overrun_behavior = 2
+
+[node name="button_bg" type="TextureRect" parent="Body/RESUME"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.666667
+offset_top = 0.666656
+offset_right = 0.666664
+offset_bottom = 33.6667
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.466667)
+texture = SubResource("GradientTexture2D_jrfqy")
+
+[node name="Label" type="Label" parent="Body/RESUME"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.1666
+offset_top = -24.0
+offset_right = 30.8334
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+text = "RESUME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SETTINGS" type="Button" parent="Body"]
+clip_children = 1
+layout_mode = 0
+offset_left = 44.0
+offset_top = 245.0
+offset_right = 168.0
+offset_bottom = 273.0
+scale = Vector2(1.5, 1.5)
+theme_override_colors/font_hover_color = Color(0.45098, 0.45098, 0.45098, 1)
+theme_override_colors/font_outline_color = Color(1, 0.352941, 0.117647, 0.658824)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_avoeo")
+text = "SETTINGS
+"
+alignment = 0
+text_overrun_behavior = 2
+
+[node name="button_bg" type="TextureRect" parent="Body/SETTINGS"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.666667
+offset_top = 0.666656
+offset_right = 0.666664
+offset_bottom = 33.6667
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.466667)
+texture = SubResource("GradientTexture2D_dre58")
+
+[node name="Label" type="Label" parent="Body/SETTINGS"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 3.33327
+offset_right = 20.0
+offset_bottom = 3.33327
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MAIN_MENU" type="Button" parent="Body"]
+clip_children = 1
+layout_mode = 0
+offset_left = 25.0
+offset_top = 304.0
+offset_right = 149.0
+offset_bottom = 332.0
+scale = Vector2(1.5, 1.5)
+theme_override_colors/font_hover_color = Color(0.45098, 0.45098, 0.45098, 1)
+theme_override_colors/font_outline_color = Color(1, 0.352941, 0.117647, 0.658824)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_ild4h")
+text = "SETTINGS
+"
+alignment = 0
+text_overrun_behavior = 2
+
+[node name="button_bg" type="TextureRect" parent="Body/MAIN_MENU"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.666667
+offset_top = 0.666656
+offset_right = 0.666664
+offset_bottom = 33.6667
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.466667)
+texture = SubResource("GradientTexture2D_prrfr")
+
+[node name="Label" type="Label" parent="Body/MAIN_MENU"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.66667
+offset_top = 2.66667
+offset_right = 6.66669
+offset_bottom = 2.66667
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+text = "MAIN MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QUIT" type="Button" parent="Body"]
+clip_children = 1
+layout_mode = 0
+offset_left = 44.0
+offset_top = 361.0
+offset_right = 168.0
+offset_bottom = 389.0
+scale = Vector2(1.5, 1.5)
+theme_override_colors/font_hover_color = Color(0.45098, 0.45098, 0.45098, 1)
+theme_override_colors/font_outline_color = Color(1, 0.352941, 0.117647, 0.658824)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_hoaar")
+text = "QUIT
+"
+alignment = 0
+text_overrun_behavior = 2
+
+[node name="button_bg" type="TextureRect" parent="Body/QUIT"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.666667
+offset_top = 0.666656
+offset_right = 0.666664
+offset_bottom = 33.6667
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.466667)
+texture = SubResource("GradientTexture2D_dre58")
+
+[node name="Label" type="Label" parent="Body/QUIT"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 3.33327
+offset_right = 32.0
+offset_bottom = 3.33327
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 18
+text = "QUIT GAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="clouds" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.545098)
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="row1" type="Control" parent="clouds"]
+anchors_preset = 0
+offset_left = -457.0
+offset_top = 40.0
+offset_right = -417.0
+offset_bottom = 80.0
+scale = Vector2(1.5, 1)
+
+[node name="cloud1" type="TextureRect" parent="clouds/row1"]
+modulate = Color(1, 0.388235, 0, 1)
+material = SubResource("CanvasItemMaterial_nfxcd")
+layout_mode = 0
+offset_left = 327.0
+offset_top = -35.0
+offset_right = 1587.0
+offset_bottom = 570.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud3" type="TextureRect" parent="clouds/row1"]
+modulate = Color(1, 0.235294, 0, 1)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 339.0
+offset_top = 280.0
+offset_right = 1599.0
+offset_bottom = 885.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud2" type="TextureRect" parent="clouds/row1"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 230.0
+offset_top = 334.0
+offset_right = 1490.0
+offset_bottom = 939.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud5" type="TextureRect" parent="clouds/row1"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 225.0
+offset_top = 680.0
+offset_right = 1485.0
+offset_bottom = 1285.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud4" type="TextureRect" parent="clouds/row1"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 128.0
+offset_right = 1586.0
+offset_bottom = 733.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud6" type="TextureRect" parent="clouds/row1"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 431.0
+offset_right = 1586.0
+offset_bottom = 1036.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud7" type="TextureRect" parent="clouds/row1"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 235.0
+offset_top = 174.0
+offset_right = 1495.0
+offset_bottom = 779.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud8" type="TextureRect" parent="clouds/row1"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 214.0
+offset_top = 502.0
+offset_right = 1474.0
+offset_bottom = 1107.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="row2" type="Control" parent="clouds"]
+anchors_preset = 0
+offset_left = 1514.0
+offset_top = 725.0
+offset_right = 1554.0
+offset_bottom = 765.0
+rotation = 3.14159
+scale = Vector2(1.28, 1.28)
+
+[node name="cloud1" type="TextureRect" parent="clouds/row2"]
+modulate = Color(1, 0.388235, 0, 1)
+material = SubResource("CanvasItemMaterial_nfxcd")
+layout_mode = 0
+offset_left = 327.0
+offset_top = -35.0
+offset_right = 1587.0
+offset_bottom = 570.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud3" type="TextureRect" parent="clouds/row2"]
+modulate = Color(1, 0.235294, 0, 1)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 339.0
+offset_top = 280.0
+offset_right = 1599.0
+offset_bottom = 885.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud2" type="TextureRect" parent="clouds/row2"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 230.0
+offset_top = 334.0
+offset_right = 1490.0
+offset_bottom = 939.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud5" type="TextureRect" parent="clouds/row2"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 225.0
+offset_top = 680.0
+offset_right = 1485.0
+offset_bottom = 1285.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud4" type="TextureRect" parent="clouds/row2"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 128.0
+offset_right = 1586.0
+offset_bottom = 733.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud6" type="TextureRect" parent="clouds/row2"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 431.0
+offset_right = 1586.0
+offset_bottom = 1036.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud7" type="TextureRect" parent="clouds/row2"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 235.0
+offset_top = 174.0
+offset_right = 1495.0
+offset_bottom = 779.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud8" type="TextureRect" parent="clouds/row2"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 214.0
+offset_top = 502.0
+offset_right = 1474.0
+offset_bottom = 1107.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="row3" type="Control" parent="clouds"]
+anchors_preset = 0
+offset_left = 1104.0
+offset_top = 213.0
+offset_right = 1144.0
+offset_bottom = 253.0
+rotation = 1.5708
+scale = Vector2(1.65726, 1.65726)
+
+[node name="cloud1" type="TextureRect" parent="clouds/row3"]
+modulate = Color(1, 0.388235, 0, 1)
+material = SubResource("CanvasItemMaterial_nfxcd")
+layout_mode = 0
+offset_left = 327.0
+offset_top = -35.0
+offset_right = 1587.0
+offset_bottom = 570.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud3" type="TextureRect" parent="clouds/row3"]
+modulate = Color(1, 0.235294, 0, 1)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 339.0
+offset_top = 280.0
+offset_right = 1599.0
+offset_bottom = 885.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud2" type="TextureRect" parent="clouds/row3"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 230.0
+offset_top = 334.0
+offset_right = 1490.0
+offset_bottom = 939.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud5" type="TextureRect" parent="clouds/row3"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 225.0
+offset_top = 680.0
+offset_right = 1485.0
+offset_bottom = 1285.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud4" type="TextureRect" parent="clouds/row3"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 128.0
+offset_right = 1586.0
+offset_bottom = 733.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud6" type="TextureRect" parent="clouds/row3"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 431.0
+offset_right = 1586.0
+offset_bottom = 1036.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud7" type="TextureRect" parent="clouds/row3"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 235.0
+offset_top = 174.0
+offset_right = 1495.0
+offset_bottom = 779.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud8" type="TextureRect" parent="clouds/row3"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 214.0
+offset_top = 502.0
+offset_right = 1474.0
+offset_bottom = 1107.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="row4" type="Control" parent="clouds"]
+anchors_preset = 0
+offset_left = 1100.0
+offset_top = -510.0
+offset_right = 1140.0
+offset_bottom = -470.0
+rotation = 1.55334
+scale = Vector2(1.7, 1.7)
+
+[node name="cloud1" type="TextureRect" parent="clouds/row4"]
+modulate = Color(1, 0.388235, 0, 1)
+material = SubResource("CanvasItemMaterial_nfxcd")
+layout_mode = 0
+offset_left = 327.0
+offset_top = -35.0
+offset_right = 1587.0
+offset_bottom = 570.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud3" type="TextureRect" parent="clouds/row4"]
+modulate = Color(1, 0.235294, 0, 1)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 339.0
+offset_top = 280.0
+offset_right = 1599.0
+offset_bottom = 885.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud2" type="TextureRect" parent="clouds/row4"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 230.0
+offset_top = 334.0
+offset_right = 1490.0
+offset_bottom = 939.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud5" type="TextureRect" parent="clouds/row4"]
+modulate = Color(0, 0.533333, 0.67451, 1)
+layout_mode = 0
+offset_left = 225.0
+offset_top = 680.0
+offset_right = 1485.0
+offset_bottom = 1285.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud4" type="TextureRect" parent="clouds/row4"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 128.0
+offset_right = 1586.0
+offset_bottom = 733.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud6" type="TextureRect" parent="clouds/row4"]
+modulate = Color(1, 0, 0, 0.654902)
+material = SubResource("CanvasItemMaterial_s23ht")
+layout_mode = 0
+offset_left = 326.0
+offset_top = 431.0
+offset_right = 1586.0
+offset_bottom = 1036.0
+rotation = 1.5708
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud7" type="TextureRect" parent="clouds/row4"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 235.0
+offset_top = 174.0
+offset_right = 1495.0
+offset_bottom = 779.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="cloud8" type="TextureRect" parent="clouds/row4"]
+modulate = Color(0, 0.533333, 0.67451, 0.521569)
+layout_mode = 0
+offset_left = 214.0
+offset_top = 502.0
+offset_right = 1474.0
+offset_bottom = 1107.0
+rotation = 4.71239
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("1_yxnn3")
+
+[node name="paused_bg" type="Label" parent="."]
+modulate = Color(0.807843, 0.807843, 0.807843, 1)
+layout_mode = 2
+offset_left = 231.0
+offset_top = 658.0
+offset_right = 425.0
+offset_bottom = 718.0
+rotation = 4.71239
+scale = Vector2(1.2, 1.2)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.0117647, 0.0117647, 0.0117647, 1)
+theme_override_colors/font_outline_color = Color(0.352941, 0.352941, 0.352941, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_outline_size = 7
+theme_override_fonts/font = ExtResource("4_om4by")
+theme_override_font_sizes/font_size = 36
+text = "PAUSED "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_rhpee")
+}
+
+[connection signal="pressed" from="Body/RESUME" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Body/SETTINGS" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Body/MAIN_MENU" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Body/QUIT" to="." method="_on_quit_pressed"]
