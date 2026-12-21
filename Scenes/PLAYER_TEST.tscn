@@ -80,11 +80,5 @@ transform = Transform3D(5, 0, 0, 0, 3.5, 0, 0, 0, 3, -25.7275, 0.5, -10.2273)
 use_collision = true
 polygon = PackedVector2Array(0, 0, -1.01039, 0.005234, 1, 1, 1, 0)
 
-[node name="shooter_enemy" parent="." instance=ExtResource("3_ba73g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.341, 4.76766, 10.3735)
-
 [node name="shooter_enemy2" parent="." instance=ExtResource("3_ba73g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4538, 4.76766, 10.3735)
-
-[node name="shooter_enemy3" parent="." instance=ExtResource("3_ba73g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.80058, 4.76766, -34.7292)

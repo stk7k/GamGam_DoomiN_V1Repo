@@ -82,7 +82,7 @@ func kill():
 
 func _ready() -> void:
 	trail_sound.play()
-	get_tree().create_timer(3.0).timeout.connect(queue_free)
+	get_tree().create_timer(20.0).timeout.connect(queue_free)
 	add_to_group("enemies")
 	add_to_group("enemy_projectile")
 	

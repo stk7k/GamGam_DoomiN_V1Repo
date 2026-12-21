@@ -163,7 +163,7 @@ mesh = SubResource("CylinderMesh_25gf6")
 skeleton = NodePath("../..")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
-transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 1.42109e-13, 0, -1.42109e-13, 2.2, 0, -2.65902, 4.01501e-07)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_ghxsl")
 animation = &"frisbee_explode"

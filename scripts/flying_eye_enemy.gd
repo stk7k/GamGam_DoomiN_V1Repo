@@ -48,8 +48,8 @@ func _physics_process(delta):
 	if flat_target.distance_to(ray_cast_3d.global_position) > 0.01:
 		ray_cast_3d.look_at(flat_target, Vector3.UP)
 		
-	if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().has_method("killed"):
-		if ray_cast_3d.get_collider() == player and shoot_timer.timeout and state== "charge":
+	if ray_cast_3d.is_colliding():
+		if ray_cast_3d.get_collider() == player  and ray_cast_3d.get_collider().has_method("killed") and shoot_timer.timeout and state== "charge":
 			player.killed()
 			if !gunshot.playing:
 				gunshot.play()

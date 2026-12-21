@@ -35,6 +35,8 @@ extends CharacterBody3D
 @onready var character = $"."
 @onready var speedlines = $CanvasLayer/speedlines
 
+@onready var animation_player = $AnimationPlayer
+
 
 @export var tracer_scene: PackedScene
 #############  HUD SWAY
@@ -243,6 +245,7 @@ func _physics_process(delta):
 		
 	
 	if Input.is_action_just_pressed("reload") and ground_shoot_timer.is_stopped() and mags<20:
+		animation_player.play("player_reload_IN")
 		ground_shoot_timer.start()
 
 		if not ground_shoot_timer.is_stopped():
@@ -250,9 +253,10 @@ func _physics_process(delta):
 			crosshair.modulate = "RED"
 			crosshair.modulate.a = 0.8
 			crosshair.rotation = 40.0
-			crosshair.scale = Vector2(1.4,1.4)
+			crosshair.scale = Vector2(1.6,1.6)
 			mags = 0
 			#ground_shoot_timer_timeout()
+
 	
 	# End GAME + Restart GAME
 	if Input.is_action_just_pressed("escape"):
@@ -296,6 +300,7 @@ func _physics_process(delta):
 		shoot()
 		
 	if mags <= 0 and ground_shoot_timer.is_stopped():
+		animation_player.play("player_reload_IN")
 		ground_shoot_timer.start()
 
 	if not ground_shoot_timer.is_stopped():
@@ -329,8 +334,12 @@ func shoot():   ##SHOOT METHOD
 		shoot_freq =shoot_freq + 1
 		mags -= 1
 		
-
-		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().has_method("kill"):
+		######
+		var enemies = get_tree().get_nodes_in_group("enemies").filter(
+			func(e): return not e.is_in_group("enemy_projectile"))
+		######
+		
+		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().has_method("kill") and func(e): return not e.is_in_group("enemy_projectile"):
 			ray_cast_3d.get_collider().kill()
 			crosshair.modulate = "RED"
 			ground_shoot += 1
@@ -369,7 +378,7 @@ func shoot():   ##SHOOT METHOD
 	
 
 func apply_explosion_force(_force: float):
-	velocity.y = 12.0
+	velocity.y = 18.0
 	velocity.x = direction.x * 20
 	velocity.z = direction.z * 20
 	jump_count = 0  # let them air-jump/double-jump out of the launch too	
@@ -392,7 +401,7 @@ func show_kill_popup(forced_text: String = ""):
 			8: boom.text = "GAWD DAMN"
 			9: boom.text = "MOIKKAI!"
 			10: boom.text = "SHIII"
-			11: boom.text = "GET A JOB BOZO"
+			11: boom.text = "GOOD SHIT!"
 			12: boom.text = "DAMNN"
 			_: boom.text = "SLAYED"
 	
@@ -430,6 +439,8 @@ func killed():
 			Htime = time_left
 			
 		dead = true
+		animation_player.play("death")
+		#await animation_player.animation_finished
 		game_over.play()
 		death_screen.show()
 		bg_music.stop()

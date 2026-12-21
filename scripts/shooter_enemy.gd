@@ -6,8 +6,19 @@ extends CharacterBody3D
 @onready var animated_sprite_3d = $AnimatedSprite3D
 @onready var die_audio = $die
 
+@export var hover_radius_min := 3.0
+@export var hover_radius_max := 10.0
+@export var hover_speed := 3.0
+@export var hover_height := 2.0
+@export var bob_amount := 0.3
+
+var spawn_point: Vector3
+var hover_target: Vector3
+var bob_time := randf() * TAU
+var hover_ready := false
+
 const THROW_COOLDOWN := 5.0
-const THROW_RANGE := 35.0
+const THROW_RANGE := 80.0
 var throw_timer := 5.0
 var frisbee_out := false
 var frisbee_scene = preload("res://Scenes/enemy_frisbee.tscn")
@@ -28,13 +39,37 @@ func try_throw(delta: float) -> void:
 		f.start(self, player)
 
 func _ready():
+	
+	await get_tree().physics_frame      # wait until the spawner has placed us
+	spawn_point = global_position
+	_pick_hover_target()
+	hover_ready = true
+	
 	animated_sprite_3d.play("dragon_idle")
 	add_to_group("enemies")
 	collision_shape_3d.disabled = false
 	
 func _physics_process(_delta):
+	_hover(_delta)
 	try_throw(0.1)
 	
+func _pick_hover_target() -> void:
+	var angle := randf() * TAU
+	var dist := randf_range(hover_radius_min, hover_radius_max)
+	hover_target = spawn_point + Vector3(cos(angle), 0, sin(angle)) * dist
+
+func _hover(delta: float) -> void:
+	if not hover_ready:
+		return
+	var flat := Vector3(hover_target.x - global_position.x, 0, hover_target.z - global_position.z)
+	if flat.length() < 0.5:
+		_pick_hover_target()
+	else:
+		global_position += flat.normalized() * hover_speed * delta
+	bob_time += delta * 2.0
+	global_position.y = spawn_point.y + hover_height + sin(bob_time) * bob_amount
+	
+
 func kill():
 	dead = true
 	if dead:

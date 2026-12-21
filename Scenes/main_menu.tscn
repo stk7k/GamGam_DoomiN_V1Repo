@@ -1,9 +1,7 @@
-[gd_scene load_steps=35 format=3 uid="uid://dttxyqgx3bmjp"]
+[gd_scene load_steps=33 format=3 uid="uid://dttxyqgx3bmjp"]
 
 [ext_resource type="FontFile" uid="uid://c3cwloa2gmwv4" path="res://models/textures/fonts/Platinum Sign Over.ttf" id="1_3csw2"]
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_yn852"]
-[ext_resource type="Texture2D" uid="uid://bcnx0bxhnivmi" path="res://models/textures/crt_tv.png" id="2_1yenu"]
-[ext_resource type="Texture2D" uid="uid://r07ajoohur3t" path="res://models/textures/static.jpg" id="2_kypm2"]
 [ext_resource type="FontFile" uid="uid://bww1cj71y6gug" path="res://models/textures/fonts/Platinum Sign Under.ttf" id="3_dct7s"]
 [ext_resource type="AudioStream" uid="uid://b00nymdfj20k" path="res://models/sounds/synth_drop.mp3" id="3_m02sm"]
 [ext_resource type="FontFile" uid="uid://jwiptqed7ubr" path="res://models/textures/fonts/Pixelary.otf" id="4_3835h"]
@@ -328,11 +326,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -43.0
 offset_top = -22.0
-offset_right = 16521.0
-offset_bottom = 9295.0
+offset_right = 22281.0
+offset_bottom = 12535.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_kypm2")
 
 [node name="ColorRect" type="ColorRect" parent="imgs"]
 anchors_preset = 15
@@ -349,7 +346,6 @@ offset_left = -212.0
 offset_top = -100.0
 offset_right = 1365.0
 offset_bottom = 950.0
-texture = ExtResource("2_1yenu")
 expand_mode = 1
 
 [node name="Vertical" type="VBoxContainer" parent="imgs"]

@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://cimrg065ueyts"]
+
+[ext_resource type="Script" path="res://scripts/enemy_spwaner.gd" id="1_4ymmq"]
+[ext_resource type="PackedScene" uid="uid://b6xutsm0fivq8" path="res://Scenes/shooter_enemy.tscn" id="2_jk0hq"]
+[ext_resource type="FontFile" uid="uid://bgqr17uf154xt" path="res://models/textures/fonts/Pixeland.ttf" id="3_gc4e5"]
+[ext_resource type="Texture2D" uid="uid://ig2lcj3fe855" path="res://models/textures/idk_assets/texture_09.png" id="4_dpyxm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_346dn"]
+albedo_color = Color(1, 0.25098, 0, 1)
+roughness = 0.0
+emission_enabled = true
+emission = Color(1, 0.25098, 0, 1)
+emission_energy_multiplier = 50.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4nug"]
+albedo_color = Color(0, 0.376471, 1, 1)
+albedo_texture = ExtResource("4_dpyxm")
+roughness = 0.0
+emission = Color(0.41516, 0.317857, 0.999977, 1)
+emission_energy_multiplier = 5.0
+
+[node name="SHOOTER_enemy_spwaner" type="Node3D"]
+script = ExtResource("1_4ymmq")
+enemy_scenes = Array[PackedScene]([ExtResource("2_jk0hq")])
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2.8, 0, 0, 0, -1.74846e-08, -4, 0, 0.4, -1.74846e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_346dn")
+
+[node name="spwaner_lable_time_left" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.95298, 0)
+text = " 8 sec "
+font = ExtResource("3_gc4e5")
+font_size = 200
+uppercase = true
+
+[node name="ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, -1.09278e-09, -7.5, 0, 0.025, -3.27835e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_j4nug")
+transparency = 0.4
+
+[node name="ring2" type="MeshInstance3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, -1.09278e-09, -7.5, 0, 0.025, -3.27835e-07, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_j4nug")
+transparency = 0.4
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout" flags=18]

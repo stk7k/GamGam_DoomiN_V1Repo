@@ -12,6 +12,7 @@ albedo_color = Color(0.84956, 3.46541e-06, 6.73831e-07, 1)
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_03qc6"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_cx2hb"]
+radius = 2.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oeccl"]
 atlas = ExtResource("2_0j4j4")
@@ -155,6 +156,11 @@ animations = [{
 
 [node name="shooter_enemy" type="CharacterBody3D"]
 script = ExtResource("1_6rmhd")
+hover_radius_min = 35.0
+hover_radius_max = 55.0
+hover_speed = 8.0
+hover_height = 8.0
+bob_amount = 4.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 visible = false
@@ -162,14 +168,15 @@ material_override = SubResource("StandardMaterial3D_cymfp")
 mesh = SubResource("CapsuleMesh_03qc6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_cx2hb")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_8vvjy")
 animation = &"dragon_idle"
+frame_progress = 0.390817
 
 [node name="die" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("4_mxgfp")
