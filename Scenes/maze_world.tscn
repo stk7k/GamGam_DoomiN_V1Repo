@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=3 uid="uid://cgwpdwwk1yvbf"]
 
-[ext_resource type="Texture2D" uid="uid://cholp0c7rtim1" path="res://models/textures/idk_assets/sky_04_2k.png" id="1_c12g5"]
-[ext_resource type="Texture2D" uid="uid://bqbu14aeqrkkq" path="res://models/textures/worn_concrete_floor_diff_1k.jpg" id="2_u00ss"]
+[ext_resource type="Texture2D" uid="uid://cfac1urytohay" path="res://models/textures/Equirect_2048x1024/Blood_Moon.png" id="1_qem7b"]
+[ext_resource type="Texture2D" uid="uid://bqbu14aeqrkkq" path="res://models/textures/idk_assets/worn_concrete_floor_diff_1k.jpg" id="3_5ngnb"]
 [ext_resource type="PackedScene" uid="uid://dieiiqh1kylrv" path="res://Scenes/Main_Character.tscn" id="3_numsk"]
 [ext_resource type="Script" path="res://scripts/MazeGround.gd" id="4_4bosp"]
 [ext_resource type="PackedScene" uid="uid://cfmkb0a3s25io" path="res://Scenes/enemy_spwaner.tscn" id="5_p8ndw"]
@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://cimrg065ueyts" path="res://Scenes/shooter_enemy_spwaner.tscn" id="6_x6epq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_iwgul"]
-panorama = ExtResource("1_c12g5")
+panorama = ExtResource("1_qem7b")
+filter = false
 
 [sub_resource type="Sky" id="Sky_2f4so"]
 sky_material = SubResource("PanoramaSkyMaterial_iwgul")
@@ -18,25 +19,27 @@ sky_material = SubResource("PanoramaSkyMaterial_iwgul")
 background_mode = 2
 background_color = Color(0.227451, 0.454902, 1, 0.741176)
 sky = SubResource("Sky_2f4so")
+ambient_light_source = 2
+ambient_light_color = Color(0.843137, 0.447059, 0, 1)
+ambient_light_energy = 2.0
 tonemap_exposure = 0.8
 glow_enabled = true
-glow_intensity = 1.0
+glow_intensity = 0.5
 glow_mix = 0.3
 glow_bloom = 0.1
-glow_blend_mode = 4
+glow_blend_mode = 1
 fog_enabled = true
-fog_light_color = Color(0.25098, 0.427451, 0.447059, 0.741176)
-fog_light_energy = 0.02
-fog_sun_scatter = 1.0
-fog_density = 0.012
-fog_sky_affect = 0.8
+fog_light_color = Color(0.372549, 0.168627, 0.505882, 0.741176)
+fog_light_energy = 0.01
+fog_density = 0.02
+fog_sky_affect = 0.6
 volumetric_fog_emission = Color(0.270588, 0.054902, 0, 1)
 volumetric_fog_sky_affect = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1g73i"]
 albedo_color = Color(0.752941, 0.752941, 0.752941, 1)
-albedo_texture = ExtResource("2_u00ss")
-uv1_scale = Vector3(0.1, 0.1, 0.1)
+albedo_texture = ExtResource("3_5ngnb")
+uv1_scale = Vector3(0.05, 0.05, 0.05)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 2
@@ -62,7 +65,7 @@ environment = SubResource("Environment_fvow7")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="ATMOSPHERE"]
 transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, -35, 50, 12)
-light_color = Color(0.14902, 0.14902, 0.14902, 1)
+light_color = Color(0.184314, 0.184314, 0.184314, 1)
 shadow_enabled = true
 
 [node name="CHARACTER" parent="." instance=ExtResource("3_numsk")]
@@ -80,6 +83,7 @@ step = 5.0
 props = ExtResource("5_qecam")
 
 [node name="Spwaners" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 0)
 
 [node name="enemy_spwaner" parent="Spwaners" instance=ExtResource("5_p8ndw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15, 0)

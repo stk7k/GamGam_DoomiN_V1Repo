@@ -52,7 +52,7 @@ func _ready():
 func _physics_process(_delta):
 	_hover(_delta)
 	try_throw(0.1)
-	
+
 func _pick_hover_target() -> void:
 	var angle := randf() * TAU
 	var dist := randf_range(hover_radius_min, hover_radius_max)

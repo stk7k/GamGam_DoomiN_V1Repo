@@ -1,10 +1,19 @@
-[gd_scene load_steps=15 format=3 uid="uid://3cpgnlfpokbg"]
+[gd_scene load_steps=14 format=3 uid="uid://3cpgnlfpokbg"]
 
 [ext_resource type="Script" path="res://scripts/flying_eye_enemy.gd" id="1_6jk25"]
 [ext_resource type="Texture2D" uid="uid://ci4cn8j55nyve" path="res://models/textures/enemies/eye97.png" id="2_7uhnn"]
-[ext_resource type="Texture2D" uid="uid://1cbfi5gwpaxe" path="res://models/textures/enemies/newEYE.png" id="3_kqybt"]
+[ext_resource type="Shader" path="res://shaders/shooter_enemy.gdshader" id="2_mcet6"]
 [ext_resource type="AudioStream" uid="uid://dxnqk26d8oq6w" path="res://models/sounds/monster-growl_trimmed.mp3" id="4_ibdjr"]
+[ext_resource type="Script" path="res://scripts/FlyingEyeEnemy_SHADER.gd" id="5_l7nhs"]
 [ext_resource type="AudioStream" uid="uid://c45pfl2qhv775" path="res://models/sounds/blah.mp3" id="5_pfmfd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7nji2"]
+render_priority = 0
+shader = ExtResource("2_mcet6")
+shader_parameter/outline_glow = 4.0
+shader_parameter/sprite_glow = 1.5
+shader_parameter/outline_color = Color(0.878431, 0, 0, 1)
+shader_parameter/outline_width = 4.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_acfmg"]
 atlas = ExtResource("2_7uhnn")
@@ -17,18 +26,6 @@ region = Rect2(165, 0, 165, 167)
 [sub_resource type="AtlasTexture" id="AtlasTexture_2g6wc"]
 atlas = ExtResource("2_7uhnn")
 region = Rect2(330, 0, 165, 167)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_osx5g"]
-atlas = ExtResource("3_kqybt")
-region = Rect2(0, 0, 222, 375)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rtkuy"]
-atlas = ExtResource("3_kqybt")
-region = Rect2(222, 0, 222, 375)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_m2phr"]
-atlas = ExtResource("3_kqybt")
-region = Rect2(444, 0, 222, 375)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mhlbi"]
 atlas = ExtResource("2_7uhnn")
@@ -45,15 +42,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2g6wc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_osx5g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rtkuy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_m2phr")
 }],
 "loop": true,
 "name": &"eye_fly",
@@ -76,12 +64,13 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 script = ExtResource("1_6jk25")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+material_override = SubResource("ShaderMaterial_7nji2")
 billboard = 2
 sprite_frames = SubResource("SpriteFrames_0u3f7")
 animation = &"eye_fly"
 autoplay = "eye_fly"
-frame = 5
-frame_progress = 1.0
+frame_progress = 0.53943
+script = ExtResource("5_l7nhs")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.187535, 0)

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqbu14aeqrkkq"
-path.s3tc="res://.godot/imported/worn_concrete_floor_diff_1k.jpg-b59595af7554dadebdf5c0c5555d2089.s3tc.ctex"
+path.s3tc="res://.godot/imported/worn_concrete_floor_diff_1k.jpg-0d8953d3cba369bcf681d0768a052128.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://models/textures/worn_concrete_floor_diff_1k.jpg"
-dest_files=["res://.godot/imported/worn_concrete_floor_diff_1k.jpg-b59595af7554dadebdf5c0c5555d2089.s3tc.ctex"]
+source_file="res://models/textures/idk_assets/worn_concrete_floor_diff_1k.jpg"
+dest_files=["res://.godot/imported/worn_concrete_floor_diff_1k.jpg-0d8953d3cba369bcf681d0768a052128.s3tc.ctex"]
 
 [params]
 

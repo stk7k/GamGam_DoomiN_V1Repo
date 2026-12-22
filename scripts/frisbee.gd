@@ -16,6 +16,11 @@ var trail : CPUParticles3D
 var p : CPUParticles3D
 var trail_orange = Color(2.8, 0.55, 0.02)
 
+const LAUNCH_TIME := 0.3
+var launch_dir := Vector3.FORWARD
+var launch_left := LAUNCH_TIME
+
+
 func _ready() -> void:
 	trail = CPUParticles3D.new()
 	MainChar = get_tree().get_first_node_in_group("player")
@@ -58,9 +63,6 @@ func _ready() -> void:
 	curve.add_point(Vector2(1, 0))
 	trail.scale_amount_curve = curve
 
-const LAUNCH_TIME := 0.3
-var launch_dir := Vector3.FORWARD
-var launch_left := LAUNCH_TIME
 
 func start(play: Node3D, dir: Vector3) -> void:
 	player = play
@@ -88,7 +90,7 @@ func _physics_process(delta: float) -> void:
 	if targets.is_empty():
 		animated_sprite_3d.play("frisbee_explode")
 		sound.play()
-#		burst()                      # use the same name as your function
+		burst()                      # use the same name as your function
 		return
 
 	var to_goal: Vector3 = targets[0].global_position - global_position

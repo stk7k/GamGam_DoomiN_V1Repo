@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://c48x2d680plwy"
-path="res://.godot/imported/worn_concrete_floor_1k.gltf-de8ef0c2a3711f2c4b55016b1a6916ea.scn"
+path="res://.godot/imported/worn_concrete_floor_1k.gltf-5f3b312b0c97831aeb11b966ed38d316.scn"
 
 [deps]
 
-source_file="res://models/textures/worn_concrete_floor_1k.gltf"
-dest_files=["res://.godot/imported/worn_concrete_floor_1k.gltf-de8ef0c2a3711f2c4b55016b1a6916ea.scn"]
+source_file="res://models/textures/idk_assets/worn_concrete_floor_1k.gltf"
+dest_files=["res://.godot/imported/worn_concrete_floor_1k.gltf-5f3b312b0c97831aeb11b966ed38d316.scn"]
 
 [params]
 

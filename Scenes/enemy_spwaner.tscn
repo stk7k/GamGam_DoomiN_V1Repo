@@ -34,7 +34,7 @@ wait_time = 8.0
 autostart = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(2.8, 0, 0, 0, -1.74846e-08, -4, 0, 0.4, -1.74846e-07, 0, 0, 0)
+transform = Transform3D(-5.462, 4.52987e-07, -5.26765e-14, 0, -1.31134e-07, -7.981, -8.24739e-07, -3, 3.48861e-07, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_346dn")
 mesh = SubResource("TorusMesh_mjnih")
 
@@ -47,13 +47,13 @@ font_size = 200
 uppercase = true
 
 [node name="ring" type="MeshInstance3D" parent="."]
-transform = Transform3D(5, 0, 0, 0, -1.09278e-09, -7.5, 0, 0.025, -3.27835e-07, 0, 0, 0)
+transform = Transform3D(8, 0, 0, 0, -1.5299e-09, -12, 0, 0.035, -5.24537e-07, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_j4nug")
 transparency = 0.4
 mesh = SubResource("CylinderMesh_pgxe8")
 
 [node name="ring2" type="MeshInstance3D" parent="."]
-transform = Transform3D(5, 0, 0, 0, -1.09278e-09, -7.5, 0, 0.025, -3.27835e-07, 0, 0, 0)
+transform = Transform3D(8, 0, 0, 0, -1.5299e-09, -12, 0, 0.035, -5.24537e-07, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_j4nug")
 transparency = 0.4
 mesh = SubResource("CylinderMesh_pgxe8")

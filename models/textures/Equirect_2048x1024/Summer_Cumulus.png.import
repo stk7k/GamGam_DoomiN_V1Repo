@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ipagk12r8j0j"
-path="res://.godot/imported/worn_concrete_floor_nor_gl_1k.jpg-a09c18bf665f0c1bf2e5734abc0ad953.ctex"
+uid="uid://duycc1xxqyu4c"
+path="res://.godot/imported/Summer_Cumulus.png-499d9cf4151d367c71d0307fcfa957c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://models/textures/worn_concrete_floor_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/worn_concrete_floor_nor_gl_1k.jpg-a09c18bf665f0c1bf2e5734abc0ad953.ctex"]
+source_file="res://models/textures/Equirect_2048x1024/Summer_Cumulus.png"
+dest_files=["res://.godot/imported/Summer_Cumulus.png-499d9cf4151d367c71d0307fcfa957c1.ctex"]
 
 [params]
 

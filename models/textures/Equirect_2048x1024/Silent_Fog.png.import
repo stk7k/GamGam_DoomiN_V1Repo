@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvxrpmmjyro06"
-path="res://.godot/imported/worn_concrete_floor_arm_1k.jpg-28f21f524728ccd21ee7c4f60043efb6.ctex"
+uid="uid://ctdtouaaxr5ob"
+path="res://.godot/imported/Silent_Fog.png-a42c9a0b485561c26ade749cd05d0a68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://models/textures/worn_concrete_floor_arm_1k.jpg"
-dest_files=["res://.godot/imported/worn_concrete_floor_arm_1k.jpg-28f21f524728ccd21ee7c4f60043efb6.ctex"]
+source_file="res://models/textures/Equirect_2048x1024/Silent_Fog.png"
+dest_files=["res://.godot/imported/Silent_Fog.png-a42c9a0b485561c26ade749cd05d0a68.ctex"]
 
 [params]
 

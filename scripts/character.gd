@@ -34,9 +34,9 @@ extends CharacterBody3D
 @onready var bg_music = $bg_music
 @onready var character = $"."
 @onready var speedlines = $CanvasLayer/speedlines
-
 @onready var animation_player = $AnimationPlayer
 
+@onready var wave = $CanvasLayer/wave
 
 @export var tracer_scene: PackedScene
 #############  HUD SWAY
@@ -101,7 +101,7 @@ func throw_frisbee() -> void:
 	f.tree_exited.connect(func(): frisbee_out = false)
 
 
-func _ready():
+func _ready():	
 	Engine.max_fps = 90
 	bg_music.play()
 	speedlines.modulate.a = 0.0
@@ -134,7 +134,7 @@ func _unhandled_input(event):
 		####################
 	
 func _physics_process(delta):	
-
+	
 	#	##### ### WALL RUN CODE ### #####
 	if is_on_wall() and not is_on_floor():
 			wall_run = true
@@ -163,8 +163,6 @@ func _physics_process(delta):
 		last_wall_run = Vector3.ZERO
 		velocity = velocity
 		
-	if Input.is_action_pressed("fyi"):
-		get_tree().quit()
 		
 	if Input.is_action_pressed("AltWeapon"):
 #		fireball.play()
@@ -219,7 +217,7 @@ func _physics_process(delta):
 		
 	####STRAFF ROLL ON LEFT AND RIGHT
 	var input_dir = Input.get_vector("left", "right", "up", "down")
-	var leftright_dir = Input.get_vector("left", "right" , "fyi", "fyi_back")
+	var leftright_dir = Input.get_vector("left", "right" , "up" , "down")
 	var target_roll = -leftright_dir.x * deg_to_rad(5.5) 
 	if not wall_run:
 		camera_3d.rotation.z = lerp(camera_3d.rotation.z, target_roll, 10.0 * delta)
@@ -267,6 +265,10 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
 		
+	if Input.is_action_just_pressed("TimeCtrl"):
+		Engine.time_scale = 0.5
+	else:
+		Engine.time_scale = 1
 		
 
 	if Input.is_action_pressed("crouch"):
