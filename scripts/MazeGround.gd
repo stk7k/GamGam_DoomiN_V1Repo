@@ -2,15 +2,16 @@ extends MeshInstance3D
 
 @export var block_count := 6
 @export var block_height := 3.0
-
 @export var size := 30            # tiles per side
 @export var tile := 10.0           # width of one tile
 @export var max_height := 8.0
 @export var step := 2.0           # snaps heights to steps; 0 = smooth hills
 
+@export var props: PackedScene
+
 func _ready() -> void:
 	var noise := FastNoiseLite.new()
-	noise.seed = randi()
+	noise.seed = 12345 ########
 	noise.frequency = 0.08
 
 	# one height per grid corner
@@ -32,12 +33,17 @@ func _ready() -> void:
 			var b := Vector3((x + 1) * tile, h[x + 1][z], z * tile)
 			var c := Vector3((x + 1) * tile, h[x + 1][z + 1], (z + 1) * tile)
 			var d := Vector3(x * tile, h[x][z + 1], (z + 1) * tile)
-			for p in [a, c, b, a, c, d]:
+			for p in [a, b, c, a, c, d]:
 				st.add_vertex(p)
 	st.generate_normals()
 	mesh = st.commit()
 	create_trimesh_collision()    # so the player and enemies can stand on it
 	_add_blocks(h)
+	
+	###
+	await get_tree().physics_frame
+	await get_tree().physics_frame 
+	_spawn_things()
 
 
 func _add_blocks(h: Array) -> void:
@@ -65,3 +71,19 @@ func _add_blocks(h: Array) -> void:
 		shape.size = box_size
 		cs.shape = shape
 		body.add_child(cs)
+
+
+#### SPWAN PROPS
+func ground_point(x: float, z: float) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(Vector3(x, 100, z), Vector3(x, -100, z))
+	var hit := space.intersect_ray(q)
+	return hit.position if hit else Vector3(x, 0, z)
+	
+func _spawn_things() -> void:
+	for i in 10:
+		var x := randf_range(2.0, size * tile - 2.0)
+		var z := randf_range(2.0, size * tile - 2.0)
+		var e = props.instantiate()
+		get_parent().add_child(e)
+		e.global_position = ground_point(x, z) + Vector3.UP * 1.8

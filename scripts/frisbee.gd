@@ -1,8 +1,8 @@
 extends Node3D
 
 const SPEED := 40.0
-const MAX_KILLS := 2
-const RANGE := 65.0
+const MAX_KILLS := 10
+const RANGE := 80.0
 
 var player: Node3D
 var MainChar
@@ -14,7 +14,7 @@ var bursting := false
 
 var trail : CPUParticles3D
 var p : CPUParticles3D
-var trail_orange = Color(3.0, 0.35, 0.02)
+var trail_orange = Color(2.8, 0.55, 0.02)
 
 func _ready() -> void:
 	trail = CPUParticles3D.new()
@@ -62,8 +62,8 @@ const LAUNCH_TIME := 0.3
 var launch_dir := Vector3.FORWARD
 var launch_left := LAUNCH_TIME
 
-func start(p: Node3D, dir: Vector3) -> void:
-	player = p
+func start(play: Node3D, dir: Vector3) -> void:
+	player = play
 	launch_dir = dir
 	var enemies = get_tree().get_nodes_in_group("enemies").filter(
 		func(e): return not e.is_in_group("enemy_projectile") \
@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 	if targets.is_empty():
 		animated_sprite_3d.play("frisbee_explode")
 		sound.play()
-		burst()                      # use the same name as your function
+#		burst()                      # use the same name as your function
 		return
 
 	var to_goal: Vector3 = targets[0].global_position - global_position

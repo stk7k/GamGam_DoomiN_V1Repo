@@ -40,6 +40,7 @@ mesh = SubResource("TorusMesh_mjnih")
 
 [node name="spwaner_lable_time_left" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.95298, 0)
+visible = false
 text = " 8 sec "
 font = ExtResource("4_e11go")
 font_size = 200

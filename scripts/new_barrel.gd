@@ -6,8 +6,8 @@ extends StaticBody3D
 @onready var collision_shape_3d = $CollisionShape3D
 @onready var explode_sound = $explode
 
-@export var enemy_blast_radius = 6.5
-@export var player_blast_radius = 3.0
+@export var enemy_blast_radius = 7.5
+@export var player_blast_radius = 5.0
 @export var player_launch_force = 17.0
 @export var explosion_scene: PackedScene  # optional VFX
 
@@ -26,7 +26,7 @@ func explode():
 			if player.has_method("apply_explosion_force"):
 				player.apply_explosion_force(player_launch_force)
 		elif(dist<=player_blast_radius):
-			player.killed()
+			player.killed("DONT HUG AN EXPLODING BARREL")
 			
 	
 	for enemy in get_tree().get_nodes_in_group("enemies"):

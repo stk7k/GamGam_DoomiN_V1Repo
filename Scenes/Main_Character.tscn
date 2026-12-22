@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://dieiiqh1kylrv"]
+[gd_scene load_steps=45 format=3 uid="uid://dieiiqh1kylrv"]
 
 [ext_resource type="Script" path="res://scripts/character.gd" id="1_rtr1v"]
 [ext_resource type="PackedScene" uid="uid://l8u3iqgj6tr7" path="res://Scenes/tracer.tscn" id="2_2ldw0"]
@@ -25,7 +25,7 @@ height = 1.04725
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1g7u2"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_bo6dx"]
+[sub_resource type="SphereMesh" id="SphereMesh_hc78o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_303tl"]
 atlas = ExtResource("4_umsuq")
@@ -152,66 +152,6 @@ albedo_color = Color(1, 0.27451, 0.223529, 1)
 
 [sub_resource type="Animation" id="Animation_otj7o"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("neck/head/Camera3D:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("neck/head/Camera3D:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.0290194, 0.783511, -0.137506)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CanvasLayer/GunBase:position")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(556, 608)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("CanvasLayer/GunBase:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("CanvasLayer/GunBase:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_gcbag"]
 resource_name = "death"
@@ -321,10 +261,27 @@ tracks/2/keys = {
 "values": [Vector2(1, 1), Vector2(1.1, 0.6), Vector2(1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_24kpf"]
+resource_name = "explosion_roll"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("neck/head/Camera3D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.491859, 0.492324, 0.5),
+"transitions": PackedFloat32Array(2, 2, 0.5, 1, 2, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-1.61268, 0, 0), Vector3(-2.51502, 0, 0), Vector3(-6.28144, 0, 0), Vector3(-6.28319, 0, 0), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_d18s7"]
 _data = {
 "RESET": SubResource("Animation_otj7o"),
 "death": SubResource("Animation_gcbag"),
+"explosion_roll": SubResource("Animation_24kpf"),
 "player_reload_IN": SubResource("Animation_uyrm7"),
 "player_reload_OUT": SubResource("Animation_efqy0")
 }
@@ -363,9 +320,9 @@ collision_mask = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0290194, 0.783511, -0.137506)
 
 [node name="pos" type="MeshInstance3D" parent="neck/head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.591511, 0.00201416, -1.09373)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.758416, 0, -0.968484)
 visible = false
-mesh = SubResource("SphereMesh_bo6dx")
+mesh = SubResource("SphereMesh_hc78o")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -643,7 +600,13 @@ offset_right = 38.0
 offset_bottom = 204.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.466667, 0.466667, 0.466667, 1)
+theme_override_colors/font_color = Color(0.168627, 0.168627, 0.168627, 1)
+theme_override_colors/font_shadow_color = Color(0.254902, 0.254902, 0.254902, 1)
+theme_override_colors/font_outline_color = Color(0.598525, 0.598525, 0.598525, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 5
 theme_override_fonts/font = ExtResource("10_e5arv")
 theme_override_font_sizes/font_size = 22
 text = "HIGH SCORE"

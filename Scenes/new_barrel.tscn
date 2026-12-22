@@ -94,7 +94,7 @@ animations = [{
 [sub_resource type="SphereShape3D" id="SphereShape3D_cg0wo"]
 
 [node name="barrel" type="StaticBody3D"]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
 script = ExtResource("1_bul7b")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
@@ -102,17 +102,17 @@ modulate = Color(0.509804, 0.509804, 0.509804, 1)
 billboard = 2
 alpha_cut = 2
 sprite_frames = SubResource("SpriteFrames_t14ju")
-animation = &"barrel_blast"
+animation = &"barrel_idle"
 autoplay = "barrel_idle"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 1.45131, 0, 0, 0, 2, 0, 0.264959, 0)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 shape = SubResource("CylinderShape3D_s743t")
 
 [node name="Area3D" type="Area3D" parent="."]
 
 [node name="blast_radius" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 shape = SubResource("SphereShape3D_cg0wo")
 
 [node name="explode" type="AudioStreamPlayer3D" parent="."]

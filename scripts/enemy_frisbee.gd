@@ -19,6 +19,8 @@ var bursting := false
 @onready var collision_shape_3d = $CollisionShape3D
 @onready var animated_sprite_3d = $AnimatedSprite3D
 
+
+
 var p : CPUParticles3D
 var trail : CPUParticles3D
 
@@ -71,18 +73,19 @@ func burst() -> void:
 	await animated_sprite_3d.animation_finished
 	queue_free()
 
-func kill():
+func killer():
 	if is_instance_valid(thrower):
 		thrower.frisbee_out = false
 	dead = true
 	if dead:
+		burst()
 		collision_shape_3d.disabled = true
 		queue_free()
 		return
 
 func _ready() -> void:
 	trail_sound.play()
-	get_tree().create_timer(20.0).timeout.connect(queue_free)
+	get_tree().create_timer(10.0).timeout.connect(queue_free)
 	add_to_group("enemies")
 	add_to_group("enemy_projectile")
 	
@@ -138,7 +141,7 @@ func _physics_process(delta: float) -> void:
 		burst()
 		#sound.play()
 		has_hit = true
-		player.killed()    # <- your player's damage method
+		player.killed("YOU GOT BLASTED")    
 
 	var goal := target_pos
 	if returning:
@@ -166,3 +169,5 @@ func _physics_process(delta: float) -> void:
 		return
 
 	global_position += to_goal.normalized() * SPEED * delta
+	
+

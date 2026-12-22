@@ -334,12 +334,9 @@ func shoot():   ##SHOOT METHOD
 		shoot_freq =shoot_freq + 1
 		mags -= 1
 		
-		######
-		var enemies = get_tree().get_nodes_in_group("enemies").filter(
-			func(e): return not e.is_in_group("enemy_projectile"))
-		######
 		
-		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().has_method("kill") and func(e): return not e.is_in_group("enemy_projectile"):
+		
+		if ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().has_method("kill"):
 			ray_cast_3d.get_collider().kill()
 			crosshair.modulate = "RED"
 			ground_shoot += 1
@@ -348,6 +345,10 @@ func shoot():   ##SHOOT METHOD
 		#barrel check
 		elif ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().has_method("explode"):
 			ray_cast_3d.get_collider().explode()
+			
+		#Enemy Frisbee
+		elif ray_cast_3d.is_colliding() and ray_cast_3d.get_collider().has_method("killer"):
+			ray_cast_3d.get_collider().killer()
 			
 		####################
 		var current_gun_pos = gun_anim.get_parent().position
@@ -378,6 +379,7 @@ func shoot():   ##SHOOT METHOD
 	
 
 func apply_explosion_force(_force: float):
+	animation_player.play("explosion_roll")
 	velocity.y = 18.0
 	velocity.x = direction.x * 20
 	velocity.z = direction.z * 20
@@ -429,7 +431,7 @@ func ground_shoot_timer_timeout():
 func shoot_anim_done():
 	can_shoot = true
 	
-func killed():
+func killed(forced_text: String = ""):
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if dead:
 		return
@@ -446,22 +448,27 @@ func killed():
 		bg_music.stop()
 		elapsed_timer.modulate.a = 0.0
 		label_death_screen.text = " ☠ YOU'RE  DEAD ☠ "
-		label_score.text = " %d  KILLS IN  %0.2f  SEC" %[ground_shoot, time_left]
+		label_score.text = " %d  KILLS IN  %0.2f  SEC" %[int(ground_shoot), time_left]
 		highest_score.text = "HIGHEST: %d  KILLS IN  %0.2f  SEC" %[Hkills, Htime]
 		highest_score_2.text = "HIGHEST: %d  KILLS IN  %0.2f  SEC" %[Hkills, Htime]
-		var phrase = randi_range(1,12)  # MATCH+1 ALWAYS
-		match phrase:
-			1: label_tips.text = "PRO TIP - BEFRIENDING AN EXPLOSIVE BARREL IS NOT A GOOD IDEA"
-			2: label_tips.text = "APPEARENTLY, YOU HAVE BEEN GIVEN A WEAPON INSTEAD OF A BRAIN"
-			3: label_tips.text = "PRO TIP - SPRINTING AWAY IN THE OPPOSITE DIRECTION OF THE ENEMIES IS NOT A BAD IDEA!"
-			4: label_tips.text = "HAHA, EXPONENTIAL DIFFICULTY CURVE GO BURRRRRRRR"
-			5: label_tips.text = "PRO TIP - PRESS SHOOT TO SHOOT THE WEAPON"
-			6: label_tips.text = "PRO TIP - SMASHING YOUR RELOAD BUTTON WHILE RELOADING DOES ABSOLUTELY NOTHING"
-			7: label_tips.text = "WHY DO YOU THINK THAT THE SAME BARREL THAT BLOWS STUFF UP, WILL BE HAPPY TO HUG YOU?"
-			8: label_tips.text = "WELL WELL WELL . . ."
-			9: label_tips.text = "CLEARLY YOU ARE NOT THE EPIC GAMER, I THOUGHT YOU'D BE"
-			_: label_tips.text = "DYING WITH ONLY %d KILLS IS SHAMEFULL, ISNT IT?" %[ground_shoot]
 		
+		
+		if forced_text != "":
+			label_tips.text = forced_text
+		else:
+			var phrase = randi_range(1,12)  # MATCH+1 ALWAYS
+			match phrase:
+				1: label_tips.text = "PRO TIP - BEFRIENDING AN EXPLOSIVE BARREL IS NOT A GOOD IDEA"
+				2: label_tips.text = "APPEARENTLY, YOU HAVE BEEN GIVEN A WEAPON INSTEAD OF A BRAIN"
+				3: label_tips.text = "PRO TIP - SPRINTING AWAY IN THE OPPOSITE DIRECTION OF THE ENEMIES IS NOT A BAD IDEA!"
+				4: label_tips.text = "HAHA, EXPONENTIAL DIFFICULTY CURVE GO BURRRRRRRR"
+				5: label_tips.text = "PRO TIP - PRESS SHOOT TO SHOOT THE WEAPON"
+				6: label_tips.text = "PRO TIP - SMASHING YOUR RELOAD BUTTON WHILE RELOADING DOES ABSOLUTELY NOTHING"
+				7: label_tips.text = "WHY DO YOU THINK THAT THE SAME BARREL THAT BLOWS STUFF UP, WILL BE HAPPY TO HUG YOU?"
+				8: label_tips.text = "WELL WELL WELL . . ."
+				9: label_tips.text = "CLEARLY YOU ARE NOT THE EPIC GAMER, I THOUGHT YOU'D BE"
+				_: label_tips.text = "DYING WITH ONLY %d KILLS IS SHAMEFULL, ISNT IT?" %[ground_shoot]
+			
 	
 func stop_timer() -> void:
 	total_time.stop() 
@@ -473,7 +480,7 @@ func _on_button_exit_pressed():
 
 
 func _on_killzone_body_entered(_body):
-	killed()
+	killed("PLAYER TRIED TO SWIM IN LAVA")
 
 
 
