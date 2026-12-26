@@ -135,34 +135,34 @@ func _unhandled_input(event):
 	
 func _physics_process(delta):	
 	
-	#	##### ### WALL RUN CODE ### #####
-	if is_on_wall() and not is_on_floor():
-			wall_run = true
-			velocity.y = 0.0
-			var wall_normal = get_wall_normal()
-			
-			var side = sign(wall_normal.dot(global_transform.basis.x))
-			var roll = -side * deg_to_rad(12.0)
-			camera_3d.rotation.z = lerp(camera_3d.rotation.z, roll, 14.0 * delta)
-			
-			var wall_dir = wall_normal.cross(Vector3.UP) ## -1 for right, 1 for left
-			if wall_dir.dot(-global_transform.basis.z) < 0:
-				wall_dir = -wall_dir
-			
-			if wall_run and Input.is_action_just_pressed("jump"):
-				#velocity = get_wall_normal() * wall_run_jumpPush + Vector3.UP * JUMP_VELOCITY
-				#var run = wall_dir * wall_run_jumpPush - wall_normal * 3.0
-				var run = get_wall_normal() * wall_run_jumpPush + Vector3.UP * JUMP_VELOCITY
-				velocity.x = run.x
-				velocity.y = 0.0
-				velocity.z = run.z
-				
-				
-	else:
-		wall_run = false
-		last_wall_run = Vector3.ZERO
-		velocity = velocity
-		
+#	#	##### ### WALL RUN CODE ### #####
+#	if is_on_wall() and not is_on_floor():
+#			wall_run = true
+#			velocity.y = 0.0
+#			var wall_normal = get_wall_normal()
+#
+#			var side = sign(wall_normal.dot(global_transform.basis.x))
+#			var roll = -side * deg_to_rad(12.0)
+#			camera_3d.rotation.z = lerp(camera_3d.rotation.z, roll, 14.0 * delta)
+#
+#			var wall_dir = wall_normal.cross(Vector3.UP) ## -1 for right, 1 for left
+#			if wall_dir.dot(-global_transform.basis.z) < 0:
+#				wall_dir = -wall_dir
+#
+#			if wall_run and Input.is_action_just_pressed("jump"):
+#				#velocity = get_wall_normal() * wall_run_jumpPush + Vector3.UP * JUMP_VELOCITY
+#				#var run = wall_dir * wall_run_jumpPush - wall_normal * 3.0
+#				var run = get_wall_normal() * wall_run_jumpPush + Vector3.UP * JUMP_VELOCITY
+#				velocity.x = run.x
+#				velocity.y = 0.0
+#				velocity.z = run.z
+#
+#
+#	else:
+#		wall_run = false
+#		last_wall_run = Vector3.ZERO
+#		velocity = velocity
+#
 		
 	if Input.is_action_pressed("AltWeapon"):
 #		fireball.play()
@@ -218,7 +218,7 @@ func _physics_process(delta):
 	####STRAFF ROLL ON LEFT AND RIGHT
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var leftright_dir = Input.get_vector("left", "right" , "up" , "down")
-	var target_roll = -leftright_dir.x * deg_to_rad(5.5) 
+	var target_roll = -leftright_dir.x * deg_to_rad(8.5) 
 	if not wall_run:
 		camera_3d.rotation.z = lerp(camera_3d.rotation.z, target_roll, 10.0 * delta)
 	

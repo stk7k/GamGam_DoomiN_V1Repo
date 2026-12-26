@@ -10,5 +10,5 @@ func _update_outline_texture() -> void:
 	material_override.set_shader_parameter("texture_albedo", tex)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	pass

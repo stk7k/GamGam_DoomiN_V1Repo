@@ -1,12 +1,18 @@
-[gd_scene load_steps=17 format=3 uid="uid://cgwpdwwk1yvbf"]
+[gd_scene load_steps=28 format=3 uid="uid://cgwpdwwk1yvbf"]
 
 [ext_resource type="Texture2D" uid="uid://cfac1urytohay" path="res://models/textures/Equirect_2048x1024/Blood_Moon.png" id="1_qem7b"]
+[ext_resource type="Script" path="res://scripts/Waves_WorldEnvironment.gd" id="2_5x4cb"]
 [ext_resource type="Texture2D" uid="uid://bqbu14aeqrkkq" path="res://models/textures/idk_assets/worn_concrete_floor_diff_1k.jpg" id="3_5ngnb"]
+[ext_resource type="Texture2D" uid="uid://ctdtouaaxr5ob" path="res://models/textures/Equirect_2048x1024/Silent_Fog.png" id="3_f5t7u"]
 [ext_resource type="PackedScene" uid="uid://dieiiqh1kylrv" path="res://Scenes/Main_Character.tscn" id="3_numsk"]
 [ext_resource type="Script" path="res://scripts/MazeGround.gd" id="4_4bosp"]
+[ext_resource type="Texture2D" uid="uid://3a7c8wmipsin" path="res://models/textures/Equirect_2048x1024/Sunset_Orange.png" id="4_qou8f"]
 [ext_resource type="PackedScene" uid="uid://cfmkb0a3s25io" path="res://Scenes/enemy_spwaner.tscn" id="5_p8ndw"]
 [ext_resource type="PackedScene" uid="uid://dvfeaaiclukde" path="res://Scenes/new_barrel.tscn" id="5_qecam"]
+[ext_resource type="Texture2D" uid="uid://ddv3xyjs0ajjn" path="res://models/textures/Equirect_2048x1024/Full_Moon_Night.png" id="5_v3tbd"]
 [ext_resource type="PackedScene" uid="uid://cimrg065ueyts" path="res://Scenes/shooter_enemy_spwaner.tscn" id="6_x6epq"]
+[ext_resource type="Texture2D" uid="uid://6obsyxac73ls" path="res://models/textures/Equirect_2048x1024/lava.jpg" id="12_5wjc7"]
+[ext_resource type="Texture2D" uid="uid://bpxnufprh88hd" path="res://models/textures/Equirect_2048x1024/mountain.png" id="12_peo1g"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_iwgul"]
 panorama = ExtResource("1_qem7b")
@@ -29,12 +35,16 @@ glow_mix = 0.3
 glow_bloom = 0.1
 glow_blend_mode = 1
 fog_enabled = true
-fog_light_color = Color(0.372549, 0.168627, 0.505882, 0.741176)
-fog_light_energy = 0.01
+fog_light_color = Color(0.0470588, 0.0470588, 0.0470588, 0.741176)
+fog_light_energy = 2.0
+fog_sun_scatter = 0.01
 fog_density = 0.02
-fog_sky_affect = 0.6
-volumetric_fog_emission = Color(0.270588, 0.054902, 0, 1)
-volumetric_fog_sky_affect = 0.1
+fog_sky_affect = 0.8
+volumetric_fog_density = 0.005
+volumetric_fog_albedo = Color(0.227451, 0.227451, 0.227451, 1)
+volumetric_fog_emission = Color(0.164706, 0.164706, 0.164706, 1)
+volumetric_fog_length = 128.0
+volumetric_fog_sky_affect = 0.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1g73i"]
 albedo_color = Color(0.752941, 0.752941, 0.752941, 1)
@@ -51,10 +61,35 @@ albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_5pg7d"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_60a24"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7aku7"]
+load_path = "res://.godot/imported/lava.jpg-e087278d5ce3153c22e6c2b1ef3a3328.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgua4"]
 albedo_color = Color(1, 0.25098, 0, 1)
+emission_enabled = true
+emission = Color(0.321569, 0.0392157, 0, 1)
+emission_energy_multiplier = 3.0
+emission_texture = SubResource("CompressedTexture2D_7aku7")
+uv1_scale = Vector3(75, 75, 75)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_8fw2s"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p8oti"]
+load_path = "res://.godot/imported/lava.jpg-e087278d5ce3153c22e6c2b1ef3a3328.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qxso"]
+albedo_texture = ExtResource("12_5wjc7")
+emission = Color(0.321569, 0.0392157, 0, 1)
+emission_texture = SubResource("CompressedTexture2D_p8oti")
+uv1_scale = Vector3(75, 75, 75)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xyahw"]
+transparency = 4
+albedo_texture = ExtResource("12_peo1g")
+
+[sub_resource type="QuadMesh" id="QuadMesh_7ixxj"]
 
 [node name="Maze_World" type="Node3D"]
 
@@ -62,11 +97,16 @@ albedo_color = Color(1, 0.25098, 0, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="ATMOSPHERE"]
 environment = SubResource("Environment_fvow7")
+script = ExtResource("2_5x4cb")
+sky_textures = Array[Texture2D]([ExtResource("3_f5t7u"), ExtResource("4_qou8f"), ExtResource("5_v3tbd"), ExtResource("1_qem7b")])
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="ATMOSPHERE"]
-transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, -35, 50, 12)
-light_color = Color(0.184314, 0.184314, 0.184314, 1)
+transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.75, -0.43301, 489.641, 548.777, -812.966)
+light_color = Color(0.713726, 0.372549, 0.25098, 1)
+light_energy = 2.0
 shadow_enabled = true
+shadow_bias = 0.5
+shadow_blur = 2.0
 
 [node name="CHARACTER" parent="." instance=ExtResource("3_numsk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 10, 50)
@@ -122,9 +162,56 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, -12, 75)
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
 shape = SubResource("WorldBoundaryShape3D_5pg7d")
 
-[node name="lavazone" type="MeshInstance3D" parent="killzone"]
-transform = Transform3D(500, 0, 0, 0, -2.18557e-05, 5, 0, -500, -2.18557e-07, 0, -3.15429, 0)
-material_override = SubResource("StandardMaterial3D_60a24")
+[node name="lavazone1" type="MeshInstance3D" parent="killzone"]
+transform = Transform3D(500, 0, 0, 0, -2.18557e-05, 5, 0, -500, -2.18557e-07, 0, -2, 0)
+material_override = SubResource("StandardMaterial3D_qgua4")
 mesh = SubResource("BoxMesh_8fw2s")
+
+[node name="lavazone2" type="MeshInstance3D" parent="killzone"]
+transform = Transform3D(500, 0, 0, 0, -2.18557e-05, 5, 0, -500, -2.18557e-07, 0, -6, 0)
+material_override = SubResource("StandardMaterial3D_4qxso")
+mesh = SubResource("BoxMesh_8fw2s")
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="mointain" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(350, 0, 0, 0, 331.794, 0, 0, 0, 1, 75, -22.1972, -150)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
+
+[node name="smallMointain4" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(131.915, 0, -0.765546, 0, 197.139, 0, 237.501, 0, 0.425205, 276.605, 0.199356, -99.7211)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
+
+[node name="mointain2" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-331.579, 0, -8.74228e-08, 0, 300.457, 0, 2.89876e-05, 0, -1, 75, 0, 320)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
+
+[node name="mointain3" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-1.5299e-05, 0, 1, 0, 287.967, 0, -350, 0, -4.37114e-08, -160, 0, 75)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
+
+[node name="smallMoinatin2" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(127.279, 0, 0.707107, 0, 89.3685, 0, -127.279, 0, 0.707107, -122.653, 0.714275, -107.993)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
+
+[node name="smallMoinatin3" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-127.279, 0, 0.707107, 0, 149.534, 0, -127.279, 0, -0.707107, -118.38, 19.446, 285.653)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
+
+[node name="mointain4" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(3.62804e-06, 0, -1, 0, 170.908, 0, 304.241, 0, 1.19249e-08, 320, 0, 75)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
+
+[node name="smallMointain" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(-249.12, 0, -0.698859, 0, 230.494, 0, 174.436, 0, -0.998075, 251.174, 18.9706, 259.451)
+material_override = SubResource("StandardMaterial3D_xyahw")
+mesh = SubResource("QuadMesh_7ixxj")
 
 [connection signal="body_entered" from="killzone" to="CHARACTER" method="_on_killzone_body_entered"]

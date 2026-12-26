@@ -20,7 +20,7 @@ radius = 2.0
 render_priority = 0
 shader = ExtResource("2_wadkv")
 shader_parameter/outline_glow = 6.0
-shader_parameter/sprite_glow = 4.0
+shader_parameter/sprite_glow = 1.5
 shader_parameter/outline_color = Color(0.878431, 0, 0, 1)
 shader_parameter/outline_width = 4.0
 

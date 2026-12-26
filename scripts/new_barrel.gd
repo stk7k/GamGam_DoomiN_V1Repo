@@ -7,7 +7,7 @@ extends StaticBody3D
 @onready var explode_sound = $explode
 
 @export var enemy_blast_radius = 7.5
-@export var player_blast_radius = 5.0
+@export var player_blast_radius = 3.0
 @export var player_launch_force = 17.0
 @export var explosion_scene: PackedScene  # optional VFX
 

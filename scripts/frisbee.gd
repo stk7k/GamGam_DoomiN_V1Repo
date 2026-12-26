@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
 		targets[0].kill()
 		targets.pop_front()
 		MainChar.ground_shoot += 1
-		MainChar.show_kill_popup("SMASHED FACE!")
+		MainChar.show_kill_popup("HITT!")
 		return
 
 	global_position += to_goal.normalized() * SPEED * delta
